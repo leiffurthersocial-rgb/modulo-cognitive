@@ -9,6 +9,7 @@ Small choices made while building, newest milestone last.
 - **Devices.** The owner uses an iPad or a desktop, so those come first. The phone layout is kept and tested because the brief asks for 390 px.
 - **Start on the home page.** With at least one finished run it goes straight to the countdown. The first time it opens the introduction, because the instructions haven't been read yet.
 - **Practice** runs by default the first time only. After that it is a separate button. Practice is never saved.
+- **The repository is public**, confirmed by the owner. The brief had said private.
 - **Unfinished settings are absent, not disabled.** Sound, the colour-blind-safe palette and export and import arrive with the features that need them.
 
 ### Simple reaction time
