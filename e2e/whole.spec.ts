@@ -69,7 +69,7 @@ test("progress keeps devices apart and shows the median and range", async ({ pag
   const which = section.getByLabel("which runs to show");
   await which.selectOption("Keyboard");
   await expect(section.getByText("290 ms", { exact: true })).toBeVisible();
-  await expect(section.getByText("280 ms to 300 ms")).toBeVisible();
+  await expect(section.getByText("280 to 300 ms")).toBeVisible();
   await expect(section.getByRole("img", { name: /Your last 2 runs/ })).toBeVisible();
   await which.selectOption("Touch");
   await expect(section.getByText("A chart appears after the next run.")).toBeVisible();
