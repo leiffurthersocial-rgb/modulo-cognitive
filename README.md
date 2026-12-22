@@ -1,5 +1,7 @@
 # modulo-cognitive
 
+Live at https://modulo-cognitive-three.vercel.app
+
 Short activities for practising attention, memory, speed and focused writing. It needs no account, sends nothing anywhere, and says plainly what each activity trains.
 
 ![The home page, with activities grouped by category](docs/screenshot.png)

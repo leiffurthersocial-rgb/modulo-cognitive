@@ -158,3 +158,21 @@ All on PubMed, abstracts only.
 - **First visits** don't read the results database for the home page. That cut the page's blocking time in the local Lighthouse runs from 190 to 580 ms down to 100 to 130 ms.
 - **WebKit**, the engine behind Safari, now runs the whole suite with an iPad's settings. Offline use was checked there by stopping the server. It isn't Safari itself: silent mode, real touch and sound still need a real iPad.
 - **DOIs**: all 15 were opened through doi.org and compared with Crossref. Each leads to the paper named on the site.
+- **Start stays put.** An activity's code is also run when the site is built, so the HTML holds the whole introduction. It used to arrive later and push Start down by up to 464 px.
+
+### Measured on https://modulo-cognitive-three.vercel.app, 22 December 2026
+
+Before the fix above, on the first release:
+
+| | Result | Budget |
+|---|---|---|
+| Lighthouse mobile performance | home 98, 99, 99; object tracking 99; progress 98; Keep Writing 96 | 95 |
+| Accessibility, best practices, SEO | 100 on all four pages | 100 |
+| Largest Contentful Paint | 0.9 s; Keep Writing 1.9 s (missed) | 1.5 s |
+| Layout shift | 0; Keep Writing 0.051 (missed) | 0.05 |
+| JavaScript, home page | 116.7 KB Brotli, 137.3 KB gzip | 120 KB |
+| JavaScript, extra per activity | 17.7 to 21.2 KB Brotli | 40 KB |
+
+With the fix, on a local build, Keep Writing has an LCP of 0.8 s and no layout shift.
+
+Interaction delay with the processor slowed 4 times, on a local build: 88 ms at worst, for a change of theme. On the live site, one tap made while the page was still loading took 160 ms. Vercel's bot protection stops repeated automated visits, so this wasn't measured further there.
