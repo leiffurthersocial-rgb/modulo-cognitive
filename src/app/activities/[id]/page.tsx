@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { activities, getActivity } from "@/activities/registry";
+import { TrainsPanel } from "@/components/TrainsPanel";
+import { pageMetadata } from "@/lib/metadata";
+import { ActivityShell } from "@/shell/ActivityShell";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return activities.map(({ id }) => ({ id }));
+}
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const meta = getActivity(id);
+  return meta ? pageMetadata(`/activities/${id}`, meta.name, meta.description) : {};
+}
+
+export default async function ActivityPage({ params }: Props) {
+  const meta = getActivity((await params).id);
+  if (!meta) notFound();
+  const { id, name, description, glyph, instructions, actions } = meta;
+  return (
+    <ActivityShell
+      meta={{ id, name, description, glyph, instructions, actions }}
+      trains={<TrainsPanel meta={meta} />}
+    />
+  );
+}
