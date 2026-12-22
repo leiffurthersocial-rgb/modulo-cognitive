@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { TODAY_HASH, dailyPlan, dayNumber, startOfDay, type DailyItem } from "@/lib/daily";
-import { listSessions } from "@/lib/sessions";
+import { isReturning, listSessions } from "@/lib/sessions";
 import { buttonStyles } from "./Button";
 import { GlyphMark } from "./Glyph";
 
@@ -22,7 +22,7 @@ const never = () => () => {};
  * runs, so nothing moves. Text comes as props to keep en.ts off the home page.
  */
 export function DailySession({ activities, text }: { activities: DailyItem[]; text: DailyText }) {
-  const day = useSyncExternalStore(never, () => dayNumber(new Date()), () => null);
+  const day = useSyncExternalStore(never, () => (isReturning() ? dayNumber(new Date()) : null), () => null);
   const [done, setDone] = useState<ReadonlySet<string> | null>(null);
 
   useEffect(() => {

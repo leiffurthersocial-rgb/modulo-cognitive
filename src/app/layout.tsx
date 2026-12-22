@@ -50,8 +50,8 @@ const prefetchRules = JSON.stringify({
   prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
 });
 
-/** Offline support. After load, so that it never competes with the page. */
-const registerWorker = `if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})`;
+/** Offline support. Seconds after load, so that it never competes with the page. */
+const registerWorker = `if("serviceWorker"in navigator)addEventListener("load",function(){setTimeout(function(){navigator.serviceWorker.register("/sw.js").catch(function(){})},3000)})`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

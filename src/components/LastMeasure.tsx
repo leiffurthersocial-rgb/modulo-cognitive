@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { listSessions, measuresOf } from "@/lib/sessions";
+import { isReturning, listSessions, measuresOf } from "@/lib/sessions";
 
 const rounded = (value: number) => (Math.abs(value) < 20 ? Math.round(value * 10) / 10 : Math.round(value));
 
@@ -21,6 +21,7 @@ export function formatMeasure(value: number, unit: string) {
 export function LastMeasure({ activity, unit, label }: { activity: string; unit: string; label: string }) {
   const [last, setLast] = useState<number | null>(null);
   useEffect(() => {
+    if (!isReturning()) return;
     listSessions(activity).then(
       (list) => setLast(measuresOf(list).at(-1) ?? null),
       () => {},

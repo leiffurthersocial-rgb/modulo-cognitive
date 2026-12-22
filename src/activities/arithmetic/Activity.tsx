@@ -23,9 +23,6 @@ import {
   type Problem,
 } from "./engine";
 
-const show = ({ a, b, operation }: Problem) =>
-  `${a.toLocaleString("en")} ${copy.signs[operation]} ${b.toLocaleString("en")}`;
-
 /** The typeface draws its signs small, and here the sign is half the question. */
 function Written({ a, b, operation }: Problem) {
   return (
@@ -119,12 +116,12 @@ const Results: ActivityModule<ArithmeticConfig, ArithmeticResult>["Results"] = (
   const comparable = measuresOf(previous.filter(sameOperations(config)));
   // Always the same example for a level, so it can serve as a yardstick.
   const level = Math.round(result.level);
-  const example = show(makeProblem(createRandom(level), config.operations[0]!, level));
+  const example = makeProblem(createRandom(level), config.operations[0]!, level);
   return (
     <div className="space-y-12">
       <div>
         <Figure value={`${result.level}`} unit="" label={copy.levelLabel} />
-        <p className="mt-6 text-soft">{copy.example(example)}</p>
+        <p className="mt-6 text-soft">{copy.example} <span className="ml-1 whitespace-nowrap text-ink"><Written {...example} /></span></p>
       </div>
       <Facts
         items={[

@@ -2,7 +2,7 @@
 
 Short activities for practising attention, memory, speed and focused writing. It needs no account, sends nothing anywhere, and says plainly what each activity trains.
 
-![Results of a simple reaction time run](docs/screenshot.png)
+![The home page, with activities grouped by category](docs/screenshot.png)
 
 It has 16 activities, a short daily session, a progress page and works offline once visited. [DECISIONS.md](DECISIONS.md) records the choices made along the way.
 

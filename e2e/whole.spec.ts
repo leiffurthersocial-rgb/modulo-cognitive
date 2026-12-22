@@ -8,7 +8,6 @@ async function withHistory(page: Page) {
   await seedSession(page, 300, "keyboard");
   await seedSession(page, 280, "keyboard");
   await seedSession(page, 340, "touch");
-  await page.evaluate(() => localStorage.setItem("modulo.returning", "1"));
 }
 
 test("a first visit has no daily session; later ones do, and nothing moves", async ({ page }) => {

@@ -58,13 +58,22 @@ const Run: ToolModule<MeditationConfig, MeditationResult>["Run"] = ({ config, on
       for (const { offset, bell } of audible ? strikes(config) : []) {
         if (offset >= since - 100) cancel.push(strike(bell, audio.currentTime + Math.max(0, offset - since) / 1000));
       }
-      // A silent source whose end wakes the page without a timer.
+      wakeAtEnd();
+    };
+
+    // A silent source whose end wakes the page without a timer. The audio clock
+    // can run a little fast, so if it wakes too early it sets another.
+    const wakeAtEnd = () => {
+      const audio = getAudio();
       const marker = audio.createConstantSource();
       marker.offset.value = 0;
       marker.connect(audio.destination);
       marker.start();
-      marker.stop(audio.currentTime + Math.max(0, total - since) / 1000 + 0.02);
-      marker.onended = check;
+      marker.stop(audio.currentTime + Math.max(0, total - (Date.now() - startedAt)) / 1000 + 0.02);
+      marker.onended = () => {
+        check();
+        if (!over) wakeAtEnd();
+      };
       cancel.push(() => {
         marker.onended = null;
         marker.stop();

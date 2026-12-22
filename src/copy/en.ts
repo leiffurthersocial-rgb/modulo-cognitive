@@ -639,7 +639,7 @@ export const taskSwitching = {
       skill: "Dropping one rule and picking up another.",
       dailyLife: "Answering a question in the middle of doing your accounts, then finding your place again.",
       evidence:
-        "A 2009 study found that practice in switching made people faster at a similar switching task and reported gains on more distant tests too. Reviews of brain training as a whole find far less, so treat the wider gains as unsettled.",
+        "A 2009 study found that practice in switching improved performance on similar switching tasks, and reported gains on more distant tests too. Reviews of brain training as a whole find far less, so treat the wider gains as unsettled.",
       howToUse: "One run of 49 takes about two minutes. Compare the cost across several runs.",
     },
   },
@@ -717,7 +717,7 @@ export const arithmetic = {
   wrong: (answer: number) => `It was ${answer.toLocaleString("en")}`,
   pausedNote: "The problem you were on doesn’t count, and its time is given back.",
   levelLabel: "Level, 1 to 12",
-  example: (text: string) => `A problem at this level: ${text}`,
+  example: "A problem at this level:",
   correct: "Correct",
   outOf: (n: number, total: number) => `${n} of ${total}`,
   median: "Median time",

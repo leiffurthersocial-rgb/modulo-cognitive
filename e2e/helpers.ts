@@ -45,6 +45,7 @@ export async function seedSession(page: Page, measure: number, input: string) {
           });
           tx.oncomplete = () => {
             open.result.close();
+            localStorage.setItem("modulo.returning", "1");
             resolve();
           };
         };

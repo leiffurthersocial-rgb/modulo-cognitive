@@ -88,6 +88,9 @@ function setReturning(yes: boolean) {
   }
 }
 
+/** False on a first visit, which can then skip reading the database. */
+export const isReturning = () => "returning" in document.documentElement.dataset;
+
 export async function addSession(record: SessionRecord): Promise<void> {
   await run("readwrite", (store) => store.add(record));
   setReturning(true);
