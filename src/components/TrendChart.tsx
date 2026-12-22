@@ -34,7 +34,7 @@ export function TrendChart({
   const low = Math.min(middle, ...values);
   const high = Math.max(middle, ...values);
   // Leave room so that ordinary variation doesn't look like a cliff.
-  const margin = Math.max((high - low) * 0.25, middle * 0.08, whole ? 0.6 : 0);
+  const margin = Math.max((high - low) * 0.25, Math.abs(middle) * 0.08, whole ? 0.6 : 0) || 1;
   const bottom = low - margin;
   const top = high + margin;
   const x = (i: number) => LEFT + (i * (width - LEFT - RIGHT)) / Math.max(1, values.length - 1);

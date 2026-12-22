@@ -3,31 +3,16 @@
 import type { ActivityModule, StageProps } from "@/activities/types";
 import { digitSpan as copy } from "@/copy/en";
 import type { SpanConfig, SpanResult } from "@/lib/span";
+import { KEYPAD_KEYS, Keypad } from "@/shell/Keypad";
 import { spanModule, spanStatus, useSpan } from "@/shell/span";
 import { generateDigits } from "./engine";
 
 const TIMING = { leadMs: 600, onMs: 750, offMs: 250, feedbackMs: 1500 };
-const KEYS = {
-  ...Object.fromEntries(Array.from({ length: 10 }, (_, d) => [d, [`Digit${d}`, `Numpad${d}`]])),
-  erase: ["Backspace"],
-};
 
 function Stage(props: StageProps<SpanConfig, SpanResult>) {
-  const { engine, pointerProps, act } = useSpan(props, TIMING, generateDigits, KEYS);
+  const { engine, pointerProps, act } = useSpan(props, TIMING, generateDigits, KEYPAD_KEYS);
   const recalling = engine.phase === "recall";
   const answering = recalling || engine.phase === "feedback";
-  const key = (action: string, label: string, extra = "") => (
-    <button
-      key={action}
-      type="button"
-      disabled={!recalling}
-      onClick={(event) => event.detail === 0 && act(action)}
-      {...pointerProps(action)}
-      className={`min-h-14 touch-none border border-edge text-lead font-semibold disabled:border-line disabled:text-soft sm:min-h-16 ${extra}`}
-    >
-      {label}
-    </button>
-  );
   return (
     <div
       data-testid="span"
@@ -58,11 +43,7 @@ function Stage(props: StageProps<SpanConfig, SpanResult>) {
           </p>
         )}
       </div>
-      <div className="mt-6 grid w-full grid-cols-3 gap-2">
-        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => key(`${d}`, `${d}`))}
-        {key("0", "0", "col-start-2")}
-        {key("erase", copy.erase, "!text-body")}
-      </div>
+      <Keypad disabled={!recalling} pointerProps={pointerProps} act={act} erase={copy.erase} />
     </div>
   );
 }

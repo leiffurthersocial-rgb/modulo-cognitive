@@ -1,16 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openActivity, storedSessions } from "./helpers";
-
-/**
- * Lets a whole run pass in seconds. The page's clock is Playwright's, so input
- * events must take their time from it too.
- */
-async function fastClock(page: Page) {
-  await page.clock.install();
-  await page.addInitScript(() => {
-    Object.defineProperty(Event.prototype, "timeStamp", { get: () => performance.now() });
-  });
-}
+import { fastClock, openActivity, storedSessions } from "./helpers";
 
 /** Gives the right answer to every trial, `delay` ms after it appears. */
 async function answerAll(page: Page, delay: number) {
@@ -43,6 +32,8 @@ const cases = [
   { id: "go-no-go", keys: { go: "Space" }, practice: 30, run: 100, sees: "0 of 40" },
   { id: "stroop", keys: { first: "KeyD", second: "KeyF", third: "KeyJ", fourth: "KeyK" }, practice: 30, run: 75, sees: "24 of 24" },
   { id: "flanker", keys: { left: "ArrowLeft", right: "ArrowRight" }, practice: 30, run: 75, sees: "24 of 24" },
+  { id: "task-switching", keys: { left: "KeyF", right: "KeyJ" }, practice: 30, run: 90, sees: "24 of 24" },
+  { id: "mental-rotation", keys: { same: "KeyF", mirrored: "KeyJ" }, practice: 30, run: 75, sees: "40 of 40" },
 ];
 
 for (const { id, keys, practice, run, sees } of cases) {

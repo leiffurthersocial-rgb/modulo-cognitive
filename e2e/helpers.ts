@@ -75,3 +75,14 @@ export async function openActivity(page: Page, id = "simple-reaction") {
   await page.goto(`/activities/${id}`);
   await expect(page.getByRole("button", { name: "Start", exact: true })).toBeEnabled();
 }
+
+/**
+ * Lets a whole run pass in seconds. The page's clock is Playwright's, so input
+ * events must take their time from it too.
+ */
+export async function fastClock(page: Page) {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.defineProperty(Event.prototype, "timeStamp", { get: () => performance.now() });
+  });
+}

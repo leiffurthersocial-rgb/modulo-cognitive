@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { ActivityModule, StageProps } from "@/activities/types";
 import { Choice } from "@/components/Choice";
+import { ColumnPlot } from "@/components/ColumnPlot";
 import { Facts, Figure } from "@/components/Figure";
 import { TrendChart } from "@/components/TrendChart";
 import { digitSpan as copy } from "@/copy/en";
@@ -63,31 +64,6 @@ export function spanStatus(engine: SpanEngine, spell: (sequence: number[]) => st
   return engine.trials.at(-1)!.correct ? copy.correct : copy.wrong(spell(engine.expected));
 }
 
-function SpanPlot({ trials }: { trials: SpanResult["trials"] }) {
-  return (
-    <figure className="max-w-xl">
-      <div
-        role="img"
-        aria-label={copy.chartSummary(trials.map((t) => copy.chartItem(t.length, t.correct)).join(", "))}
-        className="flex items-end gap-2 border-b border-line pb-1"
-      >
-        {trials.map((t, i) => (
-          <div key={i} className="flex flex-1 flex-col-reverse items-center gap-1">
-            <span className="text-small text-soft">{t.length}</span>
-            {Array.from({ length: t.length }, (_, k) => (
-              <span
-                key={k}
-                className={`h-2.5 w-full max-w-8 border ${t.correct ? "border-accent bg-accent" : "border-edge"}`}
-              />
-            ))}
-          </div>
-        ))}
-      </div>
-      <figcaption className="mt-3 text-small text-soft">{copy.chartTitle}</figcaption>
-    </figure>
-  );
-}
-
 /** Everything the two span tasks share apart from what they show. */
 export function spanModule(unit: string) {
   const Results: ActivityModule<SpanConfig, SpanResult>["Results"] = ({ result, config, previous }) => {
@@ -107,7 +83,11 @@ export function spanModule(unit: string) {
               : []),
           ]}
         />
-        <SpanPlot trials={result.trials} />
+        <ColumnPlot
+          columns={result.trials.map((t) => ({ height: t.length, filled: t.correct ? t.length : 0 }))}
+          title={copy.chartTitle}
+          summary={copy.chartSummary(result.trials.map((t) => copy.chartItem(t.length, t.correct)).join(", "))}
+        />
         {comparable.length > 0 && (
           <TrendChart
             values={[...comparable, result.best]}

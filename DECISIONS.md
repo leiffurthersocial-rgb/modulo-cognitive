@@ -114,3 +114,29 @@ Gap: no source was checked for the claim that times vary with sleep, caffeine an
 | Davidson et al. 2003 | Abstract |
 
 Gaps: nothing suitable was found on practising choice reaction time or the flanker task alone. The copy says so.
+
+## Milestone 4
+
+- **Task switching** uses one digit and two questions written out in words, so the cue needs no learning. Switches and repeats are equally common and contain equally many digits whose two answers agree.
+- **Mental rotation** uses flat shapes of five squares, not drawn cubes. They fit the site's square unit and are quicker to learn. A test proves that no shape can be turned into its mirror image. Angles are 0, 60, 120 and 180 degrees.
+- **Mental arithmetic** reports the median level of the second half of the run, after the level has had time to settle. The clock stops during corrections, so a mistake costs a level and not also time. Runs are compared only with runs that used the same operations.
+- **Schulte grid**: found numbers aren't marked, as in the paper version. Touch, mouse and keyboard times are never put in one chart, since arrow keys take far longer.
+- **Object tracking** moves in fixed steps of 1/120 s, so the motion is identical at any frame rate. The canvas is drawn at no more than twice the CSS resolution. Dots can be picked with the number keys, which show on the dots when they stop.
+- **Breathing pacer** ends with a finished breath, so a session can run a few seconds over. With reduced motion the square stays still and the words and seconds lead. The square is grey: a large block in the accent colour was the loudest thing on a calm screen.
+- Grid sizes are written "5 by 5", because the typeface's multiplication sign is tiny. In arithmetic the signs are enlarged.
+
+### Sources read for milestone 4
+
+All on PubMed, abstracts only.
+
+| Paper | Used for |
+|---|---|
+| Karbach and Kray 2009, 10.1111/j.1467-7687.2009.00846.x | Task switching |
+| Uttal and colleagues 2013, 10.1037/a0028446 | Mental rotation |
+| Ischebeck and colleagues 2009, 10.1016/j.neuroimage.2008.10.025 | Mental arithmetic |
+| Neider and colleagues 2013, 10.1371/journal.pone.0083885 | Visual search, not Schulte grids |
+| Harenberg and colleagues 2022, 10.1080/24733938.2021.1965201 | Object tracking |
+| Romeas and colleagues 2025, 10.1016/j.psychsport.2024.102770 | Object tracking |
+| Fincham and colleagues 2023, 10.1038/s41598-022-27247-y | Breathing pacer |
+
+**Gap:** no controlled study of Schulte grids was found on PubMed. The panel says so.

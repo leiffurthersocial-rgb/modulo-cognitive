@@ -570,6 +570,207 @@ export const flanker = {
   hard: "Neighbours differ",
 };
 
+export const taskSwitching = {
+  meta: {
+    name: "Task switching",
+    description: "Judge a digit by a rule that keeps changing.",
+    instructions: [
+      "A digit appears with one of two questions above it.",
+      "Odd or even: press {left} for odd, {right} for even.",
+      "Smaller or larger than 5: press {left} for smaller, {right} for larger. Or tap a side.",
+      "The question changes without warning. Read it every time.",
+    ],
+    trains: {
+      skill: "Dropping one rule and picking up another.",
+      dailyLife: "Answering a question in the middle of doing your accounts, then finding your place again.",
+      evidence:
+        "A 2009 study found that practice in switching made people faster at a similar switching task and reported gains on more distant tests too. Reviews of brain training as a whole find far less, so treat the wider gains as unsettled.",
+      howToUse: "One run of 49 takes about two minutes. Compare the cost across several runs.",
+    },
+  },
+  measure: "Switch cost",
+  sides: { left: "Left", right: "Right" },
+  questions: { parity: "Odd or even?", size: "Smaller or larger than 5?" },
+  answers: { parity: { left: "Odd", right: "Even" }, size: { left: "Smaller", right: "Larger" } },
+  cost: "Switch cost",
+  easy: "Same question again",
+  hard: "Question changed",
+};
+
+export const mentalRotation = {
+  meta: {
+    name: "Mental rotation",
+    description: "Decide whether a turned shape is the same or mirrored.",
+    instructions: [
+      "Two shapes appear. The right one may be turned.",
+      "If turning alone would make them match, press {same}. If it is a mirror image, press {mirrored}. Or tap the answer.",
+      "Take the time you need to be right, but no more.",
+    ],
+    trains: {
+      skill: "Turning a picture in your mind without moving anything.",
+      dailyLife: "Seeing whether a sofa will go round the corner of the stairs.",
+      evidence:
+        "A 2013 analysis of 217 studies found that spatial skills improve with training, that gains last, and that they carry over to other spatial tasks. Whether they carry over to work or study is much less certain.",
+      howToUse: "One run of 40 takes two to three minutes.",
+    },
+  },
+  measure: "Median time",
+  actions: { same: "Same", mirrored: "Mirrored" },
+  answers: { same: "the same", mirrored: "mirrored" },
+  stage: "Two shapes made of five squares",
+  medianOf: "Median of correct answers",
+  accuracy: "Correct",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  early: "Too early",
+  misses: "No answer",
+  usual: "Earlier median",
+  seconds: (ms: number) => `${(ms / 1000).toFixed(1)} s`,
+  value: (ms: number) => (ms / 1000).toFixed(2),
+  none: "None of the answers was correct, so there is no time to report.",
+  chartTitle: "Median time by how far the shape was turned. Most people take longer for larger turns.",
+  angle: (n: number) => `${n}°`,
+  chartItem: (angle: number, time: string | null) => `${angle} degrees: ${time ?? "too few correct answers"}`,
+  trendTitle: "Median time in each of your runs",
+};
+
+export const arithmetic = {
+  meta: {
+    name: "Mental arithmetic",
+    description: "Solve sums that adjust to you, against the clock.",
+    instructions: [
+      "Work out each problem in your head and type the answer. Press Enter to submit it.",
+      "Two right answers in a row make the next problem harder. A wrong one makes it easier.",
+      "The clock stops while a correction is shown.",
+    ],
+    trains: {
+      skill: "Calculating in steps while keeping the parts in mind.",
+      dailyLife: "Splitting a bill, or checking your change.",
+      evidence:
+        "Practised problems move from calculation to memory. In a 2009 brain-imaging study, some people could use multiplications they had practised to solve the related divisions, and others couldn’t. Expect better arithmetic, not better thinking in general.",
+      howToUse: "Two minutes. Choose the operations you avoid.",
+    },
+  },
+  measure: "Level",
+  operations: "Operations",
+  names: { add: "Add", subtract: "Subtract", multiply: "Multiply", divide: "Divide" },
+  signs: { add: "+", subtract: "−", multiply: "×", divide: "÷" },
+  spoken: { add: "plus", subtract: "minus", multiply: "times", divide: "divided by" },
+  length: "Minutes",
+  submit: "Enter",
+  erase: "Delete",
+  answer: "Your answer",
+  wrong: (answer: number) => `It was ${answer.toLocaleString("en")}`,
+  pausedNote: "The problem you were on doesn’t count, and its time is given back.",
+  levelLabel: "Level, 1 to 12",
+  example: (text: string) => `A problem at this level: ${text}`,
+  correct: "Correct",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  median: "Median time",
+  seconds: (ms: number) => `${(ms / 1000).toFixed(1)} s`,
+  usual: "Earlier median",
+  trendTitle: "Level in each of your runs with these operations",
+};
+
+export const schulte = {
+  meta: {
+    name: "Schulte grid",
+    description: "Find the numbers in order.",
+    instructions: [
+      "A grid of numbers appears in random order.",
+      "Tap 1, then 2, then 3, up to the last. With a keyboard, move with the arrow keys and press Enter.",
+      "Found numbers stay as they are, so you have to keep your place.",
+    ],
+    trains: {
+      skill: "Searching a crowded area quickly while keeping count.",
+      dailyLife: "Finding your gate on a departures board.",
+      evidence:
+        "We found no good study of Schulte grids, although they are often sold as speed-reading practice. In a 2013 study of a different search task, spotting camouflaged shapes, practice carried over to new displays of the same kind.",
+      howToUse: "Two or three grids of 5 by 5, about two minutes.",
+    },
+  },
+  measure: "Time",
+  size: "Grid",
+  sizeOption: (n: number) => `${n} by ${n}`,
+  next: (n: number) => `Find ${n}`,
+  grid: "Numbers in random order",
+  pausedNote: "The grid was hidden, so you will get a new one and the time starts again.",
+  total: (n: number) => `Time for ${n} by ${n}`,
+  step: "Median per number",
+  mistakes: "Wrong choices",
+  usual: "Earlier median",
+  value: (ms: number) => (ms / 1000).toFixed(1),
+  seconds: (s: number) => `${s.toFixed(1)} s`,
+  trendTitle: (n: number, input: string) => `Your ${n} by ${n} grids with ${input}`,
+};
+
+export const objectTracking = {
+  meta: {
+    name: "Object tracking",
+    description: "Follow a few dots among others that look the same.",
+    instructions: [
+      "Ten dots appear and some are marked for two seconds.",
+      "The marks vanish and all the dots move. Keep track of the ones that were marked.",
+      "When they stop, tap those dots, or press the numbers shown on them.",
+      "The next round has one more if you got them all, and one fewer if you didn’t.",
+    ],
+    trains: {
+      skill: "Dividing attention between several moving things at once.",
+      dailyLife: "Keeping an eye on two children at a busy playground.",
+      evidence:
+        "People get better at tracking with practice. Two randomised studies with soccer players, from 2022 and 2025, found no carry-over to related tests or to their decisions and play in games.",
+      howToUse: "One run of eight rounds, about two minutes.",
+    },
+  },
+  measure: "Most dots",
+  watch: (n: number) => (n === 1 ? "Follow the marked dot" : `Follow the ${n} marked dots`),
+  moving: "Keep following",
+  pick: (n: number) => (n === 0 ? "" : n === 1 ? "Pick 1 more" : `Pick ${n} more`),
+  found: (n: number, total: number) => `You found ${n} of ${total}. Filled dots were the marked ones.`,
+  field: "Ten moving dots",
+  pausedNote: "The round you were on doesn’t count. You will get a new one.",
+  best: "Most followed without losing one",
+  units: "dots",
+  unit: (n: number) => (n === 1 ? "dot" : "dots"),
+  perfect: "Rounds without a loss",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  usual: "Earlier median",
+  chartTitle: "Each column is one round, as tall as the number of marked dots. Filled means found.",
+  chartItem: (found: number, targets: number) => `${found} of ${targets}`,
+  trendTitle: "Most dots in each of your runs",
+};
+
+export const breathing = {
+  meta: {
+    name: "Breathing pacer",
+    description: "Breathe in time with a square.",
+    instructions: [
+      "Breathe in while the square grows and out while it shrinks. Hold when it holds.",
+      "Breathe gently, without filling your lungs completely.",
+      "If you feel dizzy, stop and breathe normally.",
+    ],
+    trains: {
+      skill: "Slowing your breathing to a steady rhythm.",
+      dailyLife: "Settling before a difficult phone call.",
+      evidence:
+        "A 2023 analysis of 12 randomised trials with 785 adults found that breathing exercises lowered reported stress, by a small to medium amount. Many of the trials risked bias, and the authors warn against expecting more than the evidence shows.",
+      howToUse: "Three to five minutes. Longer isn’t known to be better.",
+    },
+  },
+  measure: "Minutes",
+  pattern: "Pattern",
+  patterns: { even: "Even, 5.5 s in and out", box: "Box, 4 s each", custom: "Your own" },
+  parts: ["Breathe in, seconds", "Hold, seconds", "Breathe out, seconds", "Hold, seconds"],
+  length: "Minutes",
+  sound: "Sound",
+  on: "A soft tone",
+  off: "Silent",
+  phases: { in: "Breathe in", holdIn: "Hold", out: "Breathe out", holdOut: "Hold" },
+  end: "End now",
+  resultLabel: "Time",
+  breaths: "Breaths",
+  early: (planned: string) => `Ended early. You had planned ${planned}.`,
+};
+
 export const settingsCopy = {
   title: "Settings",
   description: "Theme, motion, keys and the data stored on this device.",

@@ -130,6 +130,12 @@
   :root {
     --quick: 0ms;
   }
+  .breath {
+    transform: none !important;
+  }
+}
+:root[data-motion="reduce"] .breath {
+  transform: none !important;
 }
 :root[data-motion="reduce"] {
   --quick: 0ms;
