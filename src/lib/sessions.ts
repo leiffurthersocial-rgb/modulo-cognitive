@@ -11,7 +11,7 @@ export interface SessionRecord {
   input: InputSource;
   config: unknown;
   /** The one number this activity is tracked by. */
-  measure: number;
+  measure: number | null;
   result: unknown;
 }
 
@@ -94,4 +94,9 @@ export function listSessions(activity: string): Promise<SessionRecord[]> {
 
 export async function clearSessions(): Promise<void> {
   await run("readwrite", (store) => store.clear());
+}
+
+/** The measures of sessions that have one, oldest first. */
+export function measuresOf(sessions: readonly SessionRecord[]): number[] {
+  return sessions.map((s) => s.measure).filter((m): m is number => m !== null);
 }

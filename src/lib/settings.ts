@@ -8,6 +8,7 @@ export const SETTINGS_VERSION = 1;
 export type Theme = "system" | "light" | "dark";
 export type Motion = "system" | "reduce";
 export type Sound = "on" | "off";
+export type Palette = "standard" | "safe";
 
 export interface Settings {
   version: typeof SETTINGS_VERSION;
@@ -15,6 +16,8 @@ export interface Settings {
   motion: Motion;
   /** Bells and breathing sounds. */
   sound: Sound;
+  /** Colours for tasks that are about colour. */
+  palette: Palette;
   /** "<activity>.<action>" to KeyboardEvent.code. Only changes from the default. */
   bindings: Record<string, string>;
   /** Last "Adjust" choice per activity. Each activity validates its own. */
@@ -26,6 +29,7 @@ export const defaultSettings: Settings = {
   theme: "system",
   motion: "system",
   sound: "on",
+  palette: "standard",
   bindings: {},
   configs: {},
 };
@@ -59,6 +63,7 @@ export function parseSettings(raw: string | null): Settings {
     theme: d.theme === "light" || d.theme === "dark" ? d.theme : "system",
     motion: d.motion === "reduce" ? "reduce" : "system",
     sound: d.sound === "off" ? "off" : "on",
+    palette: d.palette === "safe" ? "safe" : "standard",
     bindings: isObject(d.bindings)
       ? Object.fromEntries(
           Object.entries(d.bindings).filter((e): e is [string, string] => typeof e[1] === "string"),

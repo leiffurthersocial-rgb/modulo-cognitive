@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { listSessions } from "@/lib/sessions";
+import { listSessions, measuresOf } from "@/lib/sessions";
 
 /** "284 ms" and "3-back": a unit that begins with a hyphen joins the number. */
 export function formatMeasure(value: number, unit: string) {
@@ -14,7 +14,7 @@ export function LastMeasure({ activity, unit, label }: { activity: string; unit:
   const [last, setLast] = useState<number | null>(null);
   useEffect(() => {
     listSessions(activity).then(
-      (list) => setLast(list.at(-1)?.measure ?? null),
+      (list) => setLast(measuresOf(list).at(-1) ?? null),
       () => {},
     );
   }, [activity]);

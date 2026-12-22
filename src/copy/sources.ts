@@ -39,6 +39,20 @@ export const sources = {
     journal: "Psychonomic Bulletin & Review",
     doi: "10.3758/s13423-016-1217-0",
   },
+  enge2014: {
+    authors: "Enge, Behnke, Fleischhauer, Küttler, Kliegel and Strobel",
+    year: 2014,
+    title: "No evidence for true training and transfer effects after inhibitory control training in young healthy adults",
+    journal: "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+    doi: "10.1037/a0036165",
+  },
+  davidson2003: {
+    authors: "Davidson, Zacks and Williams",
+    year: 2003,
+    title: "Stroop interference, practice, and aging",
+    journal: "Aging, Neuropsychology, and Cognition",
+    doi: "10.1076/anec.10.2.85.14463",
+  },
   goyal2014: {
     authors: "Goyal and colleagues",
     year: 2014,

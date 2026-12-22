@@ -9,7 +9,7 @@ import { Figure } from "@/components/Figure";
 import { TrendChart } from "@/components/TrendChart";
 import { nBack as copy } from "@/copy/en";
 import { getAudio, audioTimeAt, loadClip, playClip, unlockAudio, type Clip } from "@/lib/audio";
-import type { SessionRecord } from "@/lib/sessions";
+import { measuresOf, type SessionRecord } from "@/lib/sessions";
 import { median } from "@/lib/stats";
 import { startFrameLoop } from "@/lib/timing";
 import { ResponseButton } from "@/shell/ResponseButton";
@@ -174,9 +174,7 @@ function Stage({ config, mode, seed, running, keys, onPause, onFinish }: StagePr
 }
 
 const Results: ActivityModule<NBackConfig, NBackResult>["Results"] = ({ result, config, previous }) => {
-  const comparable = previous
-    .filter((s) => (s.config as NBackConfig).mode === config.mode)
-    .map((s) => s.measure);
+  const comparable = measuresOf(previous.filter((s) => (s.config as NBackConfig).mode === config.mode));
   const rows = Object.entries(result.scores);
   return (
     <div className="space-y-12">

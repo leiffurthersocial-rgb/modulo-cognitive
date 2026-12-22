@@ -347,6 +347,229 @@ export const meditation = {
   earlierNotes: "Earlier notes",
 };
 
+export const trialStage = {
+  progress: (done: number, total: number) => `${done} of ${total}`,
+  correct: "Correct",
+  noResponse: "No response in time",
+  wrong: (answer: string) => `It was ${answer}`,
+};
+
+export const costResults = {
+  ms: (n: number) => `${Math.round(n)} ms`,
+  signed: (n: number) => `${Math.round(n)}`.replace("-", "−"),
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  none: "Too few",
+  tooFew: "There were too few correct answers to work out a difference. The run is saved without one.",
+  negative: "Zero or below means the harder kind wasn’t slower this time. In a short run that happens by chance.",
+  median: "Median time",
+  correct: "Correct",
+  early: "Too early",
+  misses: "No response",
+  usual: "Earlier median",
+  trendTitle: "The difference in each of your runs",
+};
+
+const span = {
+  measure: "Longest",
+  watch: "Watch",
+  recall: { forward: "Now the same order", backward: "Now the reverse order" },
+  correct: "Correct",
+  wrong: (sequence: string) => `It was ${sequence}`,
+  erase: "Delete",
+  direction: "Order",
+  directions: { forward: "Forward", backward: "Backward" },
+  best: { forward: "Longest repeated", backward: "Longest repeated backward" },
+  usual: "Earlier median",
+  right: "Correct",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  chartTitle: "Each column is one sequence, as tall as it was long. Filled means correct.",
+  chartSummary: (list: string) => `In order: ${list}`,
+  chartItem: (length: number, correct: boolean) => `${length} ${correct ? "correct" : "wrong"}`,
+  trendTitle: { forward: "Your forward runs", backward: "Your backward runs" },
+  pausedNote: "The sequence you were on doesn’t count. You will get a new one.",
+};
+
+export const digitSpan = {
+  ...span,
+  meta: {
+    name: "Digit span",
+    description: "Repeat a series of digits.",
+    instructions: ["Digits appear one at a time. Then enter them in the same order."],
+    trains: {
+      skill: "Keeping a short series in mind and in order. Backward also asks you to rearrange it.",
+      dailyLife: "Holding a phone number in your head until you have dialled it.",
+      evidence:
+        "A 2016 analysis of 87 publications found that memory training raises scores on similar memory tests straight after training. It found no convincing gain in reasoning, reading or arithmetic compared with other training. Part of any gain may be better strategy, such as grouping digits.",
+      howToUse: "One run of 10 sequences, about two minutes. Mix forward and backward.",
+    },
+  },
+  instructions: (backward: boolean) => [
+    "Digits appear one at a time.",
+    backward
+      ? "Then enter them in reverse order, with the number keys or by tapping."
+      : "Then enter them in the same order, with the number keys or by tapping.",
+    "The series gets longer when you are right and shorter after two mistakes in a row.",
+  ],
+  unit: "digits",
+  entry: "Your answer",
+};
+
+export const blockSpan = {
+  ...span,
+  meta: {
+    name: "Block span",
+    description: "Repeat a path of squares.",
+    instructions: ["Squares fill one at a time. Then tap them in the same order."],
+    trains: {
+      skill: "Keeping a series of places in mind and in order, without words to lean on.",
+      dailyLife: "Remembering which drawers you just saw someone open.",
+      evidence:
+        "A 2016 analysis of 87 publications found that memory training raises scores on similar memory tests straight after training. It found no convincing gain in reasoning, reading or arithmetic compared with other training.",
+      howToUse: "One run of 10 sequences, about two minutes. Mix forward and backward.",
+    },
+  },
+  instructions: (backward: boolean) => [
+    "Squares fill one at a time.",
+    backward
+      ? "Then tap them in reverse order, or use keys 1 to 9."
+      : "Then tap them in the same order, or use keys 1 to 9.",
+    "The path gets longer when you are right and shorter after two mistakes in a row.",
+  ],
+  unit: "squares",
+  cell: (n: number) => `Square ${n}`,
+};
+
+export const choiceReaction = {
+  meta: {
+    name: "Choice reaction time",
+    description: "Press the key that belongs to the square that fills.",
+    instructions: [
+      "One of the squares fills after a short wait.",
+      "Press its key, or tap the zone below it, as quickly as you can without mistakes.",
+    ],
+    trains: {
+      skill: "Choosing the right response quickly once you have seen which one is needed.",
+      dailyLife: "Steering left or right around something that rolls into the road.",
+      evidence:
+        "Expect faster, steadier responses on this task. We found no good evidence about practice on this task alone, and reviews of brain training find little evidence that gains on a trained task improve everyday performance.",
+      howToUse: "One run of 24 takes about a minute. If you make more than a few mistakes, slow down.",
+    },
+  },
+  measure: "Median reaction time",
+  zone: (n: number) => `${n}`,
+  zoneLabel: (n: number) => `Square ${n}`,
+  stage: "Squares in a row, one of which fills",
+  options: "Squares",
+  medianOf: "Median of correct responses",
+  accuracy: "Correct",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  spread: "Middle half",
+  range: (low: number, high: number) => `${Math.round(low)}–${Math.round(high)} ms`,
+  early: "Too early",
+  misses: "No response",
+  usual: "Earlier median",
+  ms: (n: number) => `${Math.round(n)} ms`,
+  none: "None of the responses was correct, so there is no time to report.",
+  trendTitle: (options: number, input: string) => `Your runs with ${options} squares and ${input}`,
+};
+
+export const goNoGo = {
+  meta: {
+    name: "Go / No-go",
+    description: "Respond to most squares and hold back on the rare one.",
+    instructions: [
+      "When a filled square appears, press {go} or tap the button as quickly as you can.",
+      "When a hollow square with a cross appears, do nothing.",
+      "Four out of five are filled.",
+    ],
+    trains: {
+      skill: "Stopping a response you were already preparing.",
+      dailyLife: "Keeping your hand off a hot pan you were about to grab.",
+      evidence:
+        "In a 2014 trial with 122 adults, three weeks of adaptive practice improved scores on tasks like this one, but no more than an easier version did. The authors found no conclusive evidence that self-control itself had improved.",
+      howToUse: "One run of 50 takes about a minute and a half. Aim for quick, not perfect.",
+    },
+  },
+  measure: "Responses to the hollow square",
+  actions: { go: "Respond" },
+  go: "Filled",
+  noGo: "Hollow",
+  verdicts: {
+    hit: "Correct",
+    held: "Correct, you held back",
+    miss: "That one needed a response",
+    slip: "That one needed no response",
+  },
+  slips: "Responses when you should have held back",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  of: (total: number) => `of ${total}`,
+  omissions: "Filled squares missed",
+  median: "Median time",
+  early: "Too early",
+  ms: (n: number) => `${Math.round(n)} ms`,
+  length: "Squares in a run",
+  usual: "Earlier median",
+  percent: (n: number) => `${Math.round(n)}%`,
+  trendTitle: "Share of hollow squares you responded to",
+};
+
+export const stroop = {
+  meta: {
+    name: "Stroop",
+    description: "Name the ink colour, not the word.",
+    instructions: [
+      "A colour word appears, often printed in a different colour.",
+      "Choose the colour of the ink and ignore what the word says.",
+      "This task depends on seeing colour. If some colours look alike to you, choose the other palette under Adjust.",
+    ],
+    trains: {
+      skill: "Acting on what you decided to look at while a stronger habit, reading, gets in the way.",
+      dailyLife: "Finding the word Exit in a language you read, while looking only for the green sign.",
+      evidence:
+        "In a 2003 study, hundreds of practice trials made the interference smaller, in younger and older adults. That shows people improve at the Stroop task. It doesn’t show that they become less distractible elsewhere.",
+      howToUse: "One run of 48 takes about two minutes. Compare the cost across several runs.",
+    },
+  },
+  measure: "Interference cost",
+  colours: {
+    red: "Red",
+    green: "Green",
+    blue: "Blue",
+    yellow: "Yellow",
+    orange: "Orange",
+    white: "White",
+  },
+  cost: "Interference cost",
+  easy: "Word and ink agree",
+  hard: "Word and ink differ",
+};
+
+export const flanker = {
+  meta: {
+    name: "Flanker",
+    description: "Follow the middle arrow and ignore its neighbours.",
+    instructions: [
+      "Five arrows appear in a row. Only the middle one counts.",
+      "Press {left} or {right}, or tap the matching side, for the way it points.",
+      "The others may point the opposite way. Ignore them.",
+    ],
+    trains: {
+      skill: "Picking out one thing and keeping its surroundings from steering your response.",
+      dailyLife: "Following one voice in a noisy café.",
+      evidence:
+        "Expect to get faster at this task. We found no good study of flanker practice alone. In a 2014 trial, practising related stopping tasks for three weeks gave no conclusive evidence of better control in general.",
+      howToUse: "One run of 48 takes about a minute and a half. Compare the cost across several runs.",
+    },
+  },
+  measure: "Flanker cost",
+  actions: { left: "Left", right: "Right" },
+  answers: { left: "left", right: "right" },
+  stage: "Five arrows in a row",
+  cost: "Flanker cost",
+  easy: "Neighbours agree",
+  hard: "Neighbours differ",
+};
+
 export const settingsCopy = {
   title: "Settings",
   description: "Theme, motion, keys and the data stored on this device.",
@@ -357,6 +580,10 @@ export const settingsCopy = {
   sound: "Bells and breathing sounds",
   sounds: { on: "On", off: "Off" },
   soundBody: "Spoken letters in n-back always play, because the task needs them.",
+  palette: "Colours in colour tasks",
+  palettes: { standard: "Red, green, blue, yellow", safe: "Blue, orange, yellow, white" },
+  paletteBody:
+    "The second set differs in brightness too, so it is easier to tell apart with a colour vision deficiency. Stroop uses it.",
   keys: "Keys",
   keysBody: "Choose a key, then press the one you want instead. Escape cancels.",
   pressKey: "Press a key",

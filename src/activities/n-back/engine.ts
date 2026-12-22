@@ -1,4 +1,5 @@
 import { createRandom, type Random } from "@/lib/random";
+import { shuffle } from "@/lib/shuffle";
 
 export const STIMULUS_MS = 500;
 export const TRIAL_MS = 3000;
@@ -33,14 +34,6 @@ export const isLure = (sequence: readonly number[], i: number, n: number) =>
   ((n > 1 && i >= n - 1 && sequence[i] === sequence[i - n + 1]) ||
     (i >= n + 1 && sequence[i] === sequence[i - n - 1]));
 
-function shuffled<T>(items: T[], random: Random): T[] {
-  for (let i = items.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [items[i], items[j]] = [items[j]!, items[i]!];
-  }
-  return items;
-}
-
 /**
  * One stream with exactly `targets` targets and exactly `lures` lures among the
  * trials after the first n. Every other trial is neither.
@@ -51,7 +44,7 @@ export function generateStream(
   { scoredTrials, targets, lures }: Pick<NBackConfig, "scoredTrials" | "targets" | "lures">,
 ): number[] {
   for (;;) {
-    const roles = shuffled(
+    const roles = shuffle(
       Array.from({ length: scoredTrials }, (_, i) =>
         i < targets ? "target" : i < targets + lures ? "lure" : "plain",
       ),

@@ -61,7 +61,8 @@ export interface ActivityModule<Config, Result> {
   timesReactions?: boolean;
   /** True if the run can't work without sound, which browsers allow only after a click. */
   needsSound?: (config: Config) => boolean;
-  measure: (result: Result) => number;
+  /** Null if the run gave too little to measure. */
+  measure: (result: Result) => number | null;
   Adjust?: ComponentType<{ config: Config; onChange: (config: Config) => void }>;
   Stage: ComponentType<StageProps<Config, Result>>;
   Results: ComponentType<{
@@ -75,7 +76,8 @@ export interface ActivityModule<Config, Result> {
 /** For activities without practice or timing: the writing and calm tools. */
 export interface ToolModule<Config, Result> {
   parseConfig: (stored: unknown) => Config;
-  measure: (result: Result) => number;
+  /** Null if the run gave too little to measure. */
+  measure: (result: Result) => number | null;
   instructions?: (config: Config) => readonly string[];
   /** True if the tool may play sound, which browsers allow only after a click. */
   sound?: boolean;

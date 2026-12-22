@@ -10,7 +10,7 @@ import { eventTime } from "@/lib/timing";
  */
 export function useStageInput(
   running: boolean,
-  keys: Record<string, string>,
+  keys: Record<string, string | readonly string[]>,
   onAction: (action: string, time: number) => void,
 ) {
   const latest = useRef(onAction);
@@ -23,7 +23,7 @@ export function useStageInput(
     if (!running) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const action = Object.keys(keys).find((id) => keys[id] === event.code);
+      const action = Object.keys(keys).find((id) => [keys[id]].flat().includes(event.code));
       if (!action) return;
       event.preventDefault();
       if (event.repeat) return;

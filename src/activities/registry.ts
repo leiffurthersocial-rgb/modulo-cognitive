@@ -1,13 +1,25 @@
 import type { ActivityMeta, Category } from "./types";
+import { meta as blockSpan } from "./block-span/meta";
+import { meta as choiceReaction } from "./choice-reaction/meta";
+import { meta as digitSpan } from "./digit-span/meta";
+import { meta as flanker } from "./flanker/meta";
+import { meta as goNoGo } from "./go-no-go/meta";
 import { meta as keepWriting } from "./keep-writing/meta";
 import { meta as meditation } from "./meditation/meta";
 import { meta as nBack } from "./n-back/meta";
 import { meta as simpleReaction } from "./simple-reaction/meta";
+import { meta as stroop } from "./stroop/meta";
 
 /** Every activity on the site. Adding one means its folder and a line here. */
 export const activities: readonly ActivityMeta[] = [
   nBack,
+  digitSpan,
+  blockSpan,
   simpleReaction,
+  choiceReaction,
+  goNoGo,
+  stroop,
+  flanker,
   keepWriting,
   meditation,
 ];

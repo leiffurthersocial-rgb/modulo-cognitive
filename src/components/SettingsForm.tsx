@@ -5,7 +5,7 @@ import type { ActivityMeta } from "@/activities/types";
 import { settingsCopy as copy } from "@/copy/en";
 import { isBindable, keyLabel } from "@/lib/keys";
 import { clearSessions } from "@/lib/sessions";
-import { clearSettings, updateSettings, useSettings, type Motion, type Sound, type Theme } from "@/lib/settings";
+import { clearSettings, updateSettings, useSettings, type Motion, type Palette, type Sound, type Theme } from "@/lib/settings";
 import { Button } from "./Button";
 import { Choice } from "./Choice";
 
@@ -40,6 +40,16 @@ export function SettingsForm({ activities }: { activities: Pick<ActivityMeta, "i
           onChange={(sound) => updateSettings({ sound })}
         >
           <p className="mt-2 text-small text-soft">{copy.soundBody}</p>
+        </Choice>
+      </Row>
+      <Row>
+        <Choice
+          label={copy.palette}
+          value={settings.palette}
+          options={options<Palette>(copy.palettes)}
+          onChange={(palette) => updateSettings({ palette })}
+        >
+          <p className="mt-2 max-w-[60ch] text-small text-soft">{copy.paletteBody}</p>
         </Choice>
       </Row>
       <Row>

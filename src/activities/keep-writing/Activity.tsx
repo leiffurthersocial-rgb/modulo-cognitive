@@ -9,6 +9,7 @@ import { TrendChart } from "@/components/TrendChart";
 import { keepWriting as copy } from "@/copy/en";
 import { prompts } from "@/copy/prompts";
 import { clock } from "@/lib/format";
+import { measuresOf } from "@/lib/sessions";
 import { median } from "@/lib/stats";
 import { eventTime } from "@/lib/timing";
 import {
@@ -304,7 +305,7 @@ const Run: ToolModule<WritingConfig, WritingResult>["Run"] = ({ config, onFinish
 };
 
 const Results: ToolModule<WritingConfig, WritingResult>["Results"] = ({ result, previous }) => {
-  const earlier = previous.map((s) => s.measure);
+  const earlier = measuresOf(previous);
   const minutes = result.writingMs / 60_000;
   return (
     <div className="space-y-12">

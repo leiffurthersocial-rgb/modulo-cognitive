@@ -7,6 +7,7 @@ import { Facts, Figure } from "@/components/Figure";
 import { TrendChart } from "@/components/TrendChart";
 import { UnitPlot } from "@/components/UnitPlot";
 import { inputNames, simpleReaction as copy } from "@/copy/en";
+import { measuresOf } from "@/lib/sessions";
 import { median } from "@/lib/stats";
 import { startFrameLoop } from "@/lib/timing";
 import { useStageInput } from "@/shell/useStageInput";
@@ -103,7 +104,7 @@ function Stage({ config, seed, running, keys, onPause, onFinish }: StageProps<Re
 
 const Results: ActivityModule<ReactionConfig, ReactionResult>["Results"] = ({ result, input, previous }) => {
   // A keyboard and a touchscreen add different delays, so they never mix.
-  const comparable = previous.filter((s) => s.input === input).map((s) => s.measure);
+  const comparable = measuresOf(previous.filter((s) => s.input === input));
   const usual = median(comparable);
   const name = inputNames[input];
   return (

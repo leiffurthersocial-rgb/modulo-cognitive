@@ -93,3 +93,24 @@ Gap: no source was checked for the claim that times vary with sleep, caffeine an
 | --- | --- |
 | Soveri et al. 2017 | Abstract |
 | Goyal et al. 2014 | Abstract |
+
+## Milestone 3
+
+- **Early responses** (before the stimulus or under 100 ms after it) are counted and the trial is repeated, in every timed choice task. Four trials in a row without a response pause the run.
+- **Costs** are the difference of two medians of correct answers. With fewer than five correct answers in either kind, no cost is reported and the run is saved without one.
+- **Span tasks:** 10 sequences, one longer after a right answer, one shorter after two wrong in a row. The next run starts one below the average of the last three bests. A pause replaces the sequence you were on.
+- **Digit span** never repeats a digit within three places or counts up or down twice in a row, which would make the series easier to hold.
+- **Block span** uses the 3×3 grid rather than Corsi's scattered blocks. It is the site's grid, and keys 1 to 9 map onto it.
+- **Choice reaction time** has 24 trials, so two and four squares both divide evenly.
+- **Go / No-go:** exactly one in five is "hold back", never twice in a row and never among the first three. The two differ in shape as well as colour.
+- **Stroop** shows words on the same dark plate in both themes, so the task doesn't change with the theme. The second palette (blue, orange, yellow, white) was checked for all three kinds of colour blindness; its closest pair is ΔE 12. In the standard one red and green are ΔE 4 apart under deuteranopia, hence the option and the note.
+- **Flanker arrows** all fill the same box. In the first version a left arrow sat off-centre and gave itself away.
+
+### Sources added
+
+| Paper | Read |
+| --- | --- |
+| Enge et al. 2014 | Abstract |
+| Davidson et al. 2003 | Abstract |
+
+Gaps: nothing suitable was found on practising choice reaction time or the flanker task alone. The copy says so.
