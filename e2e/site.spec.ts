@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { openActivity, seedSession } from "./helpers";
 
-const pages = ["/", "/activities/simple-reaction", "/what-it-trains", "/science", "/settings"];
+const pages = ["/", "/activities/simple-reaction", "/progress", "/what-it-trains", "/science", "/settings"];
 
 test("pages have their own title, no errors, no overflow and no outside requests", async ({ page, baseURL }) => {
   const problems: string[] = [];

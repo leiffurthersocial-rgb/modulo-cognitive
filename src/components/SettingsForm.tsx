@@ -4,8 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ActivityMeta } from "@/activities/types";
 import { settingsCopy as copy } from "@/copy/en";
 import { isBindable, keyLabel } from "@/lib/keys";
-import { clearSessions } from "@/lib/sessions";
-import { clearSettings, updateSettings, useSettings, type Motion, type Palette, type Sound, type Theme } from "@/lib/settings";
+import { readBackup, writeBackup } from "@/lib/backup";
+import { download } from "@/lib/download";
+import { allSessions, clearSessions, importSessions } from "@/lib/sessions";
+import { clearSettings, getSettings, replaceSettings, updateSettings, useSettings, type Motion, type Palette, type Sound, type Theme } from "@/lib/settings";
 import { Button } from "./Button";
 import { Choice } from "./Choice";
 
@@ -103,12 +105,12 @@ function Keys({ activities }: { activities: Pick<ActivityMeta, "id" | "name" | "
             const id = `${activity.id}.${action.id}`;
             const key = keyLabel(bindings[id] ?? action.key);
             return (
-              <li key={id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+              <li key={id} className="flex items-center justify-between gap-x-6">
                 <span>
                   {activity.name} <span className="text-soft">{action.label}</span>
                 </span>
                 <Button
-                  className="min-w-32"
+                  className="min-w-28 shrink-0 sm:min-w-32"
                   aria-label={
                     listening === id ? copy.pressKey : copy.changeKey(activity.name, action.label, key)
                   }
@@ -156,10 +158,61 @@ function Data() {
     }
   };
 
+  const [note, setNote] = useState("");
+  const chooser = useRef<HTMLInputElement>(null);
+
+  const exportAll = async () => {
+    try {
+      const now = new Date();
+      const text = writeBackup({ settings: getSettings(), sessions: await allSessions() }, now);
+      const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => `${n}`.padStart(2, "0")).join("-");
+      download(`modulo-cognitive-${day}.json`, text, "application/json");
+      setNote("");
+    } catch {
+      setNote(copy.exportFailed);
+    }
+  };
+
+  const importFile = async (file: File) => {
+    const backup = readBackup(await file.text().catch(() => ""));
+    if (!backup) {
+      setNote(copy.importRefused);
+      return;
+    }
+    try {
+      const added = await importSessions(backup.sessions);
+      replaceSettings(backup.settings);
+      setNote(copy.imported(added));
+    } catch {
+      setNote(copy.importFailed);
+    }
+  };
+
   return (
     <>
       <h2 className="font-semibold">{copy.data}</h2>
       <p className="mt-1 max-w-[60ch] text-soft">{copy.dataBody}</p>
+      <div className="mt-4 flex flex-wrap gap-4">
+        <Button onClick={exportAll}>{copy.export}</Button>
+        <Button onClick={() => chooser.current?.click()}>{copy.import}</Button>
+        <input
+          ref={chooser}
+          type="file"
+          accept=".json,application/json"
+          hidden
+          aria-label={copy.import}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            // Lets the same file be chosen again.
+            event.target.value = "";
+            if (file) void importFile(file);
+          }}
+        />
+      </div>
+      <p className="mt-3 max-w-[60ch] text-small text-soft">{copy.importBody}</p>
+      <p role="status" className="mt-2 mb-2 min-h-6">
+        {note}
+      </p>
       {step === "confirm" ? (
         <div className="mt-4">
           <p className="font-semibold">{copy.deleteConfirm}</p>

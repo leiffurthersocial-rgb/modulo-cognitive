@@ -9,7 +9,7 @@ export const meta: ActivityMeta = {
   shell: "timed",
   glyph: ".#.#....#",
   actions: [],
-  measure: { label: copy.measure, unit: copy.units, better: "higher" },
+  measure: { label: copy.measure, unit: copy.units, better: "higher", whole: true },
   evidence: "practice",
   sources: ["romeas2025", "harenberg2022"],
 };

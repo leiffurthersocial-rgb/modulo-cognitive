@@ -38,14 +38,19 @@ it("keeps every dot inside and apart, at the same speed, over many seeds", () =>
     e.resume(0);
     e.frame(PHASE_MS.mark);
     const before = e.dots.map((d) => ({ ...d }));
+    // Checked once per seed: an expectation for every dot in every frame is slow.
+    let [closest, outside, speedError] = [1, 0, 0];
     for (let now = PHASE_MS.mark; e.phase === "move"; now += 1000 / 60) {
       e.frame(now);
       e.dots.forEach((a, i) => {
-        expect(a.x >= RADIUS && a.x <= 1 - RADIUS && a.y >= RADIUS && a.y <= 1 - RADIUS).toBe(true);
-        expect(Math.hypot(a.vx, a.vy)).toBeCloseTo(0.2, 5);
-        for (const b of e.dots.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(RADIUS * 2);
+        outside = Math.max(outside, RADIUS - a.x, a.x - 1 + RADIUS, RADIUS - a.y, a.y - 1 + RADIUS);
+        speedError = Math.max(speedError, Math.abs(Math.hypot(a.vx, a.vy) - 0.2));
+        for (const b of e.dots.slice(i + 1)) closest = Math.min(closest, Math.hypot(a.x - b.x, a.y - b.y));
       });
     }
+    expect(outside).toBeLessThan(1e-9);
+    expect(speedError).toBeLessThan(1e-6);
+    expect(closest).toBeGreaterThan(RADIUS * 2);
     // They really moved, all of them.
     e.dots.forEach((d, i) => expect(Math.hypot(d.x - before[i]!.x, d.y - before[i]!.y)).toBeGreaterThan(0));
   }

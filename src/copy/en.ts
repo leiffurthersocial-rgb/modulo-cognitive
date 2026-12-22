@@ -12,7 +12,7 @@ export const site = {
   description:
     "Short activities for practising attention, memory, speed and focused writing. No account, nothing leaves your device, and each one says plainly what it trains.",
   skipLink: "Skip to content",
-  nav: { label: "Main", science: "Science", settings: "Settings" },
+  nav: { label: "Main", progress: "Progress", science: "Science", settings: "Settings" },
   notFound: {
     title: "This page doesn’t exist",
     body: "The address may be mistyped, or the page may have moved.",
@@ -51,6 +51,61 @@ export const home = {
   start: "Start",
   minutes: (n: number) => `${n} min`,
   last: "Last",
+};
+
+export const daily = {
+  home: {
+    title: "Today",
+    minutes: "min",
+    done: "Done",
+    start: "Start today’s session",
+    carryOn: "Continue today’s session",
+    allDone: "That was all for today. Tomorrow’s set is different.",
+  },
+  place: (n: number, count: number) => `Today’s session, ${n} of ${count}`,
+  skipTo: (name: string) => `Skip to ${name}`,
+  skipLast: "Skip and finish",
+  next: (name: string) => `Next: ${name}`,
+  finish: "Finish",
+};
+
+export const commandMenu = {
+  all: "All activities",
+  trains: "What each activity trains",
+  pages: "Page",
+  text: { open: "Go to", label: "Go to an activity or page", none: "Nothing matches." },
+};
+
+export const progress = {
+  title: "Progress",
+  description: "Your own results over time, one chart for each activity.",
+  intro:
+    "Each activity has its own chart and its own measure. There is no overall score, because these tasks don’t add up to one thing.",
+  loading: "Loading",
+  failed: "Your results couldn’t be read. Your browser may be blocking storage, as some private windows do.",
+  empty: "Your results will appear here after your first run.",
+  emptyAction: "Choose an activity",
+  better: { lower: "Lower is better", higher: "Higher is better" },
+  show: (name: string) => `${name}: which runs to show`,
+  median: "Your median",
+  medianLine: (value: string) => `Median ${value}`,
+  range: (n: number) => (n === 1 ? "Latest run" : `Range of the last ${n}`),
+  between: (low: string, high: string) => `${low} to ${high}`,
+  chartTitle: (n: number) => `Your last ${n} runs`,
+  oneRun: "A chart appears after the next run.",
+  group(field: string, value: unknown): string {
+    const known: Record<string, Record<string, string>> = {
+      mode: { position: "Position", letter: "Letter", dual: "Dual" },
+      backward: { true: "Backward", false: "Forward" },
+      options: { 2: "Two options", 4: "Four options" },
+      input: { keyboard: "Keyboard", touch: "Touch", mouse: "Mouse", pen: "Pen", mixed: "Mixed input" },
+    };
+    if (field === "size") return `${String(value)} by ${String(value)}`;
+    if (field === "operations" && Array.isArray(value)) {
+      return value.map((o) => arithmetic.names[o as keyof typeof arithmetic.names]).join(" and ");
+    }
+    return known[field]?.[String(value)] ?? String(value);
+  },
 };
 
 export const trainsPanel = {
@@ -795,6 +850,16 @@ export const settingsCopy = {
   data: "Your data",
   dataBody:
     "Results and settings are stored only in this browser. Clearing your browser data removes them too.",
+  export: "Export to a file",
+  import: "Import from a file",
+  importBody: "Importing adds the results in the file to those here and replaces your settings.",
+  exportFailed: "Your results couldn’t be read, so no file was made.",
+  imported: (n: number) =>
+    n === 0
+      ? "Settings replaced. Every result in the file was already here."
+      : `Settings replaced and ${n} ${n === 1 ? "result" : "results"} added.`,
+  importRefused: "That file isn’t a complete modulo-cognitive export. Nothing was changed.",
+  importFailed: "The results couldn’t be saved. Nothing was changed.",
   delete: "Delete everything",
   deleteConfirm: "This deletes every result and setting on this device. It can’t be undone.",
   deleteYes: "Delete everything now",

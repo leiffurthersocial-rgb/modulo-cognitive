@@ -15,6 +15,7 @@ export const meta: ActivityMeta = {
     { id: "4", label: copy.zoneLabel(4), key: "KeyK" },
   ],
   measure: { label: copy.measure, unit: "ms", better: "lower" },
+  compareBy: ["options", "input"],
   evidence: "practice",
   sources: ["simons2016"],
 };

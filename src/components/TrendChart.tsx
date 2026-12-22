@@ -19,6 +19,7 @@ export function TrendChart({
   title,
   format,
   whole = false,
+  middleLabel = charts.earlierMedian,
 }: {
   values: readonly number[];
   /** The median to draw, usually of the runs before the latest. */
@@ -27,6 +28,7 @@ export function TrendChart({
   format: (value: number) => string;
   /** For measures that only take whole numbers, such as levels. */
   whole?: boolean;
+  middleLabel?: (value: string) => string;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [active, setActive] = useState<number | null>(null);
@@ -60,7 +62,7 @@ export function TrendChart({
           <svg width="18" height="2" aria-hidden="true">
             <line x2="18" y1="1" y2="1" strokeWidth="1.5" strokeDasharray="6 4" className="stroke-soft" />
           </svg>
-          {charts.earlierMedian(format(middle))}
+          {middleLabel(format(middle))}
         </span>
       </figcaption>
       <div ref={ref} style={{ height: HEIGHT }}>

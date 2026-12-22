@@ -26,7 +26,12 @@ export interface ActivityMeta {
   /** Shown before starting. "{respond}" becomes that action's current key. */
   instructions: readonly string[];
   actions: readonly ActionDef[];
-  measure: { label: string; unit: string; better: "lower" | "higher" };
+  measure: { label: string; unit: string; better: "lower" | "higher"; whole?: boolean };
+  /**
+   * Options that change what a result means. Runs that differ in one are never
+   * charted together. "input" stands for keyboard, touch and so on.
+   */
+  compareBy?: readonly string[];
   evidence: Evidence;
   trains: { skill: string; dailyLife: string; evidence: string; howToUse: string };
   sources: readonly SourceId[];

@@ -5,6 +5,7 @@ import type { AnyToolModule } from "@/activities/types";
 import { Button, buttonStyles } from "@/components/Button";
 import { shell as copy } from "@/copy/en";
 import { unlockAudio } from "@/lib/audio";
+import type { DailyItem } from "@/lib/daily";
 import { addSession, replaceSession, type SessionRecord } from "@/lib/sessions";
 import { updateSettings, useSettings } from "@/lib/settings";
 import {
@@ -18,6 +19,7 @@ import {
   type Saving,
   type ShellMeta,
 } from "./parts";
+import { TodayBar, TodayNext, useToday } from "./Today";
 import { useLoadedActivity } from "./useLoadedActivity";
 
 type Screen =
@@ -26,7 +28,16 @@ type Screen =
   | { at: "results"; record: SessionRecord; saving: Saving };
 
 /** Introduction, run and results, for tools that need no practice or timing. */
-export function ToolShell({ meta, trains }: { meta: ShellMeta; trains: ReactNode }) {
+export function ToolShell({
+  meta,
+  trains,
+  all,
+}: {
+  meta: ShellMeta;
+  trains: ReactNode;
+  /** Every activity, to work out today's session. */
+  all: readonly DailyItem[];
+}) {
   const settings = useSettings();
   const [screen, setScreen] = useState<Screen>({ at: "intro" });
   const { module: tool, failed, previous, remember } = useLoadedActivity<AnyToolModule>(meta.id);
@@ -34,6 +45,7 @@ export function ToolShell({ meta, trains }: { meta: ShellMeta; trains: ReactNode
   const change = (next: unknown) =>
     updateSettings({ configs: { ...settings.configs, [meta.id]: next } });
 
+  const today = useToday(meta.id, all);
   useRunningAttribute(screen.at === "run");
   const heading = useScreenFocus(screen.at);
 
@@ -90,6 +102,7 @@ export function ToolShell({ meta, trains }: { meta: ShellMeta; trains: ReactNode
     <main id="content" className={pageStyles}>
       {screen.at === "intro" && (
         <>
+          <TodayBar place={today} />
           <IntroText
             meta={meta}
             instructions={tool?.instructions?.(config) ?? meta.instructions}
@@ -131,8 +144,9 @@ export function ToolShell({ meta, trains }: { meta: ShellMeta; trains: ReactNode
             />
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <TodayNext place={today} />
             <Button
-              variant="primary"
+              variant={today ? "secondary" : "primary"}
               onClick={() => {
                 remember(screen.record);
                 setScreen({ at: "intro" });

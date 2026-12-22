@@ -114,6 +114,9 @@ export function updateSettings(change: Partial<Omit<Settings, "version">>) {
   publish(next);
 }
 
+/** Replaces every setting, for an import. */
+export const replaceSettings = (settings: Settings) => updateSettings(settings);
+
 export function clearSettings() {
   try {
     localStorage.removeItem(SETTINGS_KEY);

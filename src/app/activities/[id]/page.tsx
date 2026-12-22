@@ -28,6 +28,7 @@ export default async function ActivityPage({ params }: Props) {
   return (
     <Shell
       meta={{ id, name, description, glyph, instructions, actions }}
+      all={activities.map((a) => ({ id: a.id, name: a.name, minutes: a.minutes, category: a.category, glyph: a.glyph }))}
       trains={<TrainsPanel meta={meta} />}
     />
   );

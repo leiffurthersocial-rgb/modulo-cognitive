@@ -6,6 +6,7 @@ import { Button, buttonStyles } from "@/components/Button";
 import { shell as copy } from "@/copy/en";
 import { unlockAudio } from "@/lib/audio";
 import { newSeed } from "@/lib/random";
+import type { DailyItem } from "@/lib/daily";
 import { addSession, type InputSource, type SessionRecord } from "@/lib/sessions";
 import { updateSettings, useSettings } from "@/lib/settings";
 import { Countdown } from "./Countdown";
@@ -21,6 +22,7 @@ import {
   type Saving,
   type ShellMeta,
 } from "./parts";
+import { TodayBar, TodayNext, useToday } from "./Today";
 import { takeStartRequest, useLoadedActivity } from "./useLoadedActivity";
 
 type Mode = "practice" | "run";
@@ -45,7 +47,16 @@ type Screen =
  * Everything around the task: introduction, practice, countdown, pause, quit,
  * saving and results. An activity supplies only its stage and its results.
  */
-export function ActivityShell({ meta, trains }: { meta: ShellMeta; trains: ReactNode }) {
+export function ActivityShell({
+  meta,
+  trains,
+  all,
+}: {
+  meta: ShellMeta;
+  trains: ReactNode;
+  /** Every activity, to work out today's session. */
+  all: readonly DailyItem[];
+}) {
   const settings = useSettings();
   const [screen, setScreen] = useState<Screen>({ at: "intro" });
   const stored = settings.configs[meta.id];
@@ -149,6 +160,7 @@ export function ActivityShell({ meta, trains }: { meta: ShellMeta; trains: React
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [gate, setGate]);
 
+  const today = useToday(meta.id, all);
   useRunningAttribute(screen.at === "stage");
   const heading = useScreenFocus(screen.at);
 
@@ -203,6 +215,7 @@ export function ActivityShell({ meta, trains }: { meta: ShellMeta; trains: React
     <main id="content" className={pageStyles}>
       {screen.at === "intro" && (
         <>
+          <TodayBar place={today} />
           <IntroText
             meta={meta}
             instructions={activity?.instructions?.(config) ?? meta.instructions}
@@ -271,7 +284,8 @@ export function ActivityShell({ meta, trains }: { meta: ShellMeta; trains: React
             />
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <Button variant="primary" onClick={() => leaveResults(screen.record)}>
+            <TodayNext place={today} />
+            <Button variant={today ? "secondary" : "primary"} onClick={() => leaveResults(screen.record)}>
               {copy.runAgain}
             </Button>
             <a href="/" className={buttonStyles.secondary}>

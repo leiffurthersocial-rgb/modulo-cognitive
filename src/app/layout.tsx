@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { activities } from "@/activities/registry";
+import { CommandMenu } from "@/components/CommandMenu";
 import { LogoMark } from "@/components/Glyph";
-import { site } from "@/copy/en";
+import { categories, commandMenu, site } from "@/copy/en";
 import { themeScript } from "@/lib/settings-script";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
@@ -18,7 +20,19 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  appleWebApp: { capable: true, title: "modulo", statusBarStyle: "default" },
 };
+
+const destinations = [
+  ...activities.map((a) => ({ name: a.name, group: categories[a.category], href: `/activities/${a.id}` })),
+  ...[
+    ["/", commandMenu.all],
+    ["/progress", site.nav.progress],
+    ["/science", site.nav.science],
+    ["/what-it-trains", commandMenu.trains],
+    ["/settings", site.nav.settings],
+  ].map(([href, name]) => ({ name: name!, group: commandMenu.pages, href: href! })),
+];
 
 export const viewport: Viewport = {
   themeColor: [
@@ -35,6 +49,9 @@ export const viewport: Viewport = {
 const prefetchRules = JSON.stringify({
   prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }],
 });
+
+/** Offline support. After load, so that it never competes with the page. */
+const registerWorker = `if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -56,7 +73,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             <a href="/" className="mr-auto flex min-h-14 items-center gap-2 font-semibold sm:gap-3">
               <LogoMark className="size-6" />
-              {site.name}
+              <span className="max-[430px]:sr-only">{site.name}</span>
+            </a>
+            <CommandMenu destinations={destinations} text={commandMenu.text} />
+            <a href="/progress" className="flex min-h-14 items-center hover:underline">
+              {site.nav.progress}
             </a>
             <a href="/science" className="flex min-h-14 items-center hover:underline">
               {site.nav.science}
@@ -68,6 +89,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         {children}
         <script type="speculationrules" dangerouslySetInnerHTML={{ __html: prefetchRules }} />
+        {process.env.NODE_ENV === "production" && (
+          <script dangerouslySetInnerHTML={{ __html: registerWorker }} />
+        )}
       </body>
     </html>
   );

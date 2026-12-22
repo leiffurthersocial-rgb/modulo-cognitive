@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { activitiesByCategory } from "@/activities/registry";
+import { activities, activitiesByCategory } from "@/activities/registry";
 import { GlyphMark } from "@/components/Glyph";
+import { DailySession } from "@/components/DailySession";
 import { LastMeasure } from "@/components/LastMeasure";
-import { categories, home, site } from "@/copy/en";
+import { categories, daily, home, site } from "@/copy/en";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -15,6 +16,10 @@ export default function HomePage() {
     <main id="content" className="mx-auto max-w-5xl px-5 pt-8 pb-24 sm:px-8 sm:pt-14">
       <h1 className="text-display font-semibold">{home.title}</h1>
       <div className="mt-8 sm:mt-12">
+        <DailySession
+          activities={activities.map(({ id, name, minutes, category, glyph }) => ({ id, name, minutes, category, glyph }))}
+          text={daily.home}
+        />
         {activitiesByCategory().map(({ category, items }) => (
           <section
             key={category}

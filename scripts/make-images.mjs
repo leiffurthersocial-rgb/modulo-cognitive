@@ -1,4 +1,4 @@
-// Draws public/social.png and src/app/apple-icon.png. Run after changing the logo.
+// Draws the social image and the app icons. Run after changing the logo.
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
@@ -14,9 +14,11 @@ await page.setContent(
 );
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: "public/social.png" });
-await page.setViewportSize({ width: 180, height: 180 });
-await page.setContent(
-  `${style}<body style="background:#2230d8;color:#fff;height:180px;align-items:center;justify-content:center">${logo(104, "#2230d8")}</body>`,
-);
-await page.screenshot({ path: "src/app/apple-icon.png" });
+for (const [path, size] of [["src/app/apple-icon.png", 180], ["public/icon-192.png", 192], ["public/icon-512.png", 512]]) {
+  await page.setViewportSize({ width: size, height: size });
+  await page.setContent(
+    `${style}<body style="background:#2230d8;color:#fff;height:${size}px;align-items:center;justify-content:center">${logo(Math.round(size / 45) * 26, "#2230d8")}</body>`,
+  );
+  await page.screenshot({ path });
+}
 await browser.close();

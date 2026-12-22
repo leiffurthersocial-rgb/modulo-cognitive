@@ -10,6 +10,7 @@ export const meta: ActivityMeta = {
   glyph: "########.",
   actions: [],
   measure: { label: copy.measure, unit: "s", better: "lower" },
+  compareBy: ["size", "input"],
   evidence: "practice",
   sources: ["neider2013"],
 };

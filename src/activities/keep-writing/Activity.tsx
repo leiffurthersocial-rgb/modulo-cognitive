@@ -8,6 +8,7 @@ import { Facts, Figure } from "@/components/Figure";
 import { TrendChart } from "@/components/TrendChart";
 import { keepWriting as copy } from "@/copy/en";
 import { prompts } from "@/copy/prompts";
+import { download } from "@/lib/download";
 import { clock } from "@/lib/format";
 import { measuresOf } from "@/lib/sessions";
 import { median } from "@/lib/stats";
@@ -188,15 +189,9 @@ const Run: ToolModule<WritingConfig, WritingResult>["Run"] = ({ config, onFinish
       setMessage(copy.copyFailed);
     }
   };
-  const download = (kind: "txt" | "md") => {
+  const save = (kind: "txt" | "md") => {
     const type = kind === "md" ? "text/markdown" : "text/plain";
-    const url = URL.createObjectURL(new Blob([field.current!.value], { type: `${type};charset=utf-8` }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${copy.fileName}.${kind}`;
-    link.click();
-    // Later, because some browsers read the file only after this returns.
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    download(`${copy.fileName}.${kind}`, field.current!.value, type);
     setKept(true);
   };
   const finish = () => {
@@ -285,10 +280,10 @@ const Run: ToolModule<WritingConfig, WritingResult>["Run"] = ({ config, onFinish
             <button type="button" className={small} onClick={keep}>
               {copy.copy}
             </button>
-            <button type="button" className={small} onClick={() => download("txt")}>
+            <button type="button" className={small} onClick={() => save("txt")}>
               {copy.download("txt")}
             </button>
-            <button type="button" className={small} onClick={() => download("md")}>
+            <button type="button" className={small} onClick={() => save("md")}>
               {copy.download("md")}
             </button>
             <Button variant={kept ? "primary" : "secondary"} className="sm:ml-auto" onClick={finish}>

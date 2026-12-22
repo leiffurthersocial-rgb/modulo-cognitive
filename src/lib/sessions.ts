@@ -1,3 +1,5 @@
+import { RETURNING_KEY } from "./settings-script";
+
 export type InputSource = "keyboard" | "touch" | "mouse" | "pen" | "mixed";
 
 export interface SessionRecord {
@@ -76,8 +78,33 @@ async function run<T>(
   });
 }
 
+/** Tells the head script, which can't wait for IndexedDB, that there is a history. */
+function setReturning(yes: boolean) {
+  try {
+    if (yes) localStorage.setItem(RETURNING_KEY, "1");
+    else localStorage.removeItem(RETURNING_KEY);
+  } catch {
+    // Storage is blocked. Only the daily session on the home page needs this.
+  }
+}
+
 export async function addSession(record: SessionRecord): Promise<void> {
   await run("readwrite", (store) => store.add(record));
+  setReturning(true);
+}
+
+/** Adds sessions from a file. Those already here, by id, are left alone. */
+export async function importSessions(records: readonly SessionRecord[]): Promise<number> {
+  const known = new Set(await run<IDBValidKey[]>("readonly", (store) => store.getAllKeys()));
+  const fresh = [...new Map(records.filter((r) => !known.has(r.id)).map((r) => [r.id, r])).values()];
+  if (fresh.length === 0) return 0;
+  await run("readwrite", (store) => fresh.map((record) => store.add(record)).at(-1)!);
+  setReturning(true);
+  return fresh.length;
+}
+
+export function allSessions(): Promise<SessionRecord[]> {
+  return run<SessionRecord[]>("readonly", (store) => store.getAll());
 }
 
 /** Replaces a session saved earlier, matched by id. */
@@ -94,6 +121,7 @@ export function listSessions(activity: string): Promise<SessionRecord[]> {
 
 export async function clearSessions(): Promise<void> {
   await run("readwrite", (store) => store.clear());
+  setReturning(false);
 }
 
 /** The measures of sessions that have one, oldest first. */

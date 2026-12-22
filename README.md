@@ -4,7 +4,7 @@ Short activities for practising attention, memory, speed and focused writing. It
 
 ![Results of a simple reaction time run](docs/screenshot.png)
 
-One of the 16 planned activities is finished: simple reaction time. [DECISIONS.md](DECISIONS.md) records the choices made along the way.
+It has 16 activities, a short daily session, a progress page and works offline once visited. [DECISIONS.md](DECISIONS.md) records the choices made along the way.
 
 ## Run it locally
 
@@ -24,7 +24,7 @@ Then open http://localhost:3000. The design page is at `/design`, in development
 | `npm test` | Unit tests |
 | `npm run build` then `npm run e2e` | End-to-end tests on the production build |
 | `node scripts/measure-js.mjs <url>` | Compressed JavaScript per page |
-| `node scripts/make-images.mjs` | Redraws the social image and touch icon |
+| `node scripts/make-images.mjs` | Redraws the social image and app icons |
 
 The first end-to-end run needs a browser: `npx playwright install chromium`.
 
@@ -37,7 +37,8 @@ src/activities/registry.ts     the list everything reads from
 src/activities/<id>/meta.ts    glyph, category, keys, evidence, sources
 src/activities/<id>/engine.ts  the task as pure logic: no React, no DOM, seeded
 src/activities/<id>/Activity.tsx  the stage and the results
-src/shell/                     introduction, practice, countdown, pause, saving
+src/shell/ActivityShell.tsx    introduction, practice, countdown, pause, saving
+src/shell/ToolShell.tsx        the simpler shell for writing and calm tools
 src/lib/                       timing, statistics, storage, settings
 src/copy/en.ts                 all interface text
 src/copy/sources.ts            every paper cited
@@ -47,13 +48,15 @@ src/copy/sources.ts            every paper cited
 
 **Storage.** Results are in IndexedDB (`src/lib/sessions.ts`), settings in localStorage (`src/lib/settings.ts`). Both are versioned. To change a shape, append a migration; never edit one that has shipped.
 
+**Offline.** `scripts/build-sw.mjs` runs after every build and writes `public/sw.js` from `scripts/sw-template.js`, listing all pages and files.
+
 ## Add an activity
 
 1. Create `src/activities/<id>/`. Copy `simple-reaction` as a starting point.
 2. Write `engine.ts` and its tests first. Take the seed and all times as arguments.
 3. Add the text to `src/copy/en.ts` and any papers to `src/copy/sources.ts`.
 4. Fill in `meta.ts`. The glyph is nine characters, `#` filled and `.` empty, and must be unique.
-5. In `Activity.tsx`, export an `ActivityModule`. Call `onFinish` once, with the result.
+5. In `Activity.tsx`, export an `ActivityModule`, or a `ToolModule` if it needs no practice or timing. Tasks made of separate trials can use `TrialRunner` and `TrialStage`; see `flanker`. Call `onFinish` once, with the result.
 6. Add one line to `src/activities/registry.ts`.
 
 `registry.test.ts` checks the glyph, the sources and the 120-word limit for you.

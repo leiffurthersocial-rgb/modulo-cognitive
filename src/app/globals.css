@@ -110,6 +110,17 @@
   }
 }
 
+/* Set before the first paint, so the page doesn't move for someone returning. */
+.returning {
+  display: none;
+}
+:root[data-returning] .returning {
+  display: block;
+  @media (width >= 48rem) {
+    display: grid;
+  }
+}
+
 /* During a run only the task is on screen. */
 :root[data-running] body > header,
 :root[data-running] body > .skip-link {

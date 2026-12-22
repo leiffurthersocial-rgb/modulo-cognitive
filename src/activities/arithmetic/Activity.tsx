@@ -113,7 +113,7 @@ function Stage({ config, seed, running, onFinish }: StageProps<ArithmeticConfig,
 }
 
 const sameOperations = (config: ArithmeticConfig) => (s: SessionRecord) =>
-  (s.config as ArithmeticConfig).operations.join() === config.operations.join();
+  String((s.config as ArithmeticConfig).operations) === String(config.operations);
 
 const Results: ActivityModule<ArithmeticConfig, ArithmeticResult>["Results"] = ({ result, config, previous }) => {
   const comparable = measuresOf(previous.filter(sameOperations(config)));

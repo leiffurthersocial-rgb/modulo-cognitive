@@ -1,15 +1,16 @@
 // Compressed JavaScript that each page requests, prefetches included.
 // Usage: node scripts/measure-js.mjs [base URL]
+import { readdirSync } from "node:fs";
 import { brotliCompressSync, gzipSync } from "node:zlib";
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3000";
-const paths = ["/", "/activities/simple-reaction", "/activities/n-back", "/activities/keep-writing", "/activities/meditation", "/science", "/settings"];
+const paths = ["/", ...readdirSync("src/activities", { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/activities/${d.name}`), "/progress", "/science", "/settings"];
 
 const browser = await chromium.launch();
 let home = new Set();
 for (const path of paths) {
-  const page = await browser.newPage();
+  const page = await browser.newPage({ serviceWorkers: "block" });
   const files = new Map();
   page.on("response", async (response) => {
     if (!response.ok()) throw new Error(`${response.status()} ${response.url()}`);

@@ -140,3 +140,14 @@ All on PubMed, abstracts only.
 | Fincham and colleagues 2023, 10.1038/s41598-022-27247-y | Breathing pacer |
 
 **Gap:** no controlled study of Schulte grids was found on PubMed. The panel says so.
+
+## Milestone 5
+
+- **Daily session**: two or three quick tasks from different categories, then writing or a calm tool. It is worked out from the date alone, so no missed day is ever stored. It appears after the first saved result. A flag in localStorage lets the page reserve its height before the first paint.
+- **Skipping** just moves on. A skipped activity stays available on the home page for the rest of the day.
+- **Progress** charts only runs that can be compared. Where an option changes what a result means (n-back mode, grid size, direction, operations, input device), each combination has its own chart and a menu to choose it.
+- **Command menu** stays shut during a run, because leaving one loses it.
+- **Export** includes settings and every result. An import is refused as a whole if any part is damaged. Results already on the device are left alone.
+- **Offline**: a hand-written service worker stores every page and file on the first visit. Pages come from the network when it answers within 2.5 seconds. `scripts/build-sw.mjs` writes `public/sw.js` after each build, so nothing has to be listed by hand.
+- **Header on phones** shows the logo without the name, so that three links fit. The command menu's button appears from 768 px.
+
