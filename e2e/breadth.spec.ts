@@ -95,6 +95,38 @@ test("a Schulte grid is solved in order, and a wrong choice is counted", async (
   expect(session.measure).toBeGreaterThan(2.4);
 });
 
+test("lifting the finger after the last tap doesn't press a button on the next screen", async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await openActivity(page, "schulte");
+  await page.getByRole("button", { name: "Start", exact: true }).click();
+  const cells = page.getByRole("group", { name: "Numbers in random order" }).getByRole("button");
+  await expect(cells).toHaveCount(9, { timeout: 10_000 });
+  const numbers = (await cells.allTextContents()).map(Number);
+  const at = async (n: number) => {
+    const box = (await cells.nth(numbers.indexOf(n)).boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+  for (let n = 1; n < 9; n += 1) {
+    const { x, y } = await at(n);
+    await page.touchscreen.tap(x, y);
+  }
+  const point = await at(9);
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+  const next = page.getByRole("button", { name: "Start the run" });
+  await expect(next).toBeVisible();
+  // The worst case: the button is exactly under the finger.
+  await next.evaluate((button, { x, y }) => {
+    button.style.cssText = `position:fixed;left:${x - 60}px;top:${y - 30}px;width:120px;height:60px`;
+  }, point);
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await page.waitForTimeout(700);
+  await expect(next).toBeVisible();
+  // A press of its own still works.
+  await next.tap();
+  await expect(next).toBeHidden();
+});
+
 test("object tracking plays through and saves the most dots", async ({ page, isMobile }) => {
   test.setTimeout(90_000);
   await fastClock(page);

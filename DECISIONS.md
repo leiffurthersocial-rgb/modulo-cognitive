@@ -151,3 +151,8 @@ All on PubMed, abstracts only.
 - **Offline**: a hand-written service worker stores every page and file on the first visit. Pages come from the network when it answers within 2.5 seconds. `scripts/build-sw.mjs` writes `public/sw.js` after each build, so nothing has to be listed by hand.
 - **Header on phones** shows the logo without the name, so that three links fit. The command menu's button appears from 768 px.
 
+## Milestone 6
+
+- **Presses count once.** A run can end on the press itself, with the finger still down. The click that follows when it lifts is discarded, or it would land on a button of the results screen.
+- **The meditation timer** is woken by the audio clock when a tab's timers are frozen. If that clock runs fast and wakes it early, it sets another wake-up.
+- **First visits** don't read the results database for the home page. That cut the page's blocking time in the local Lighthouse runs from 190 to 580 ms down to 100 to 130 ms.

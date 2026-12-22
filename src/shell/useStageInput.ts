@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react";
 import type { InputSource } from "@/lib/sessions";
 import { eventTime } from "@/lib/timing";
+import { swallowClick } from "./swallowClick";
 
 /**
  * Turns keydown and pointerdown into timed actions while a stage is running.
@@ -38,6 +39,7 @@ export function useStageInput(
     (action: string) => ({
       onPointerDown: (event: ReactPointerEvent) => {
         if (!running || event.button !== 0 || !event.isPrimary) return;
+        swallowClick();
         const type = event.pointerType;
         used.current.add(type === "touch" || type === "pen" ? type : "mouse");
         latest.current(action, eventTime(event.nativeEvent));
