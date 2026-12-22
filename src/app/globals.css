@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/*
+ * Tokens. Light is ink-blue on cool paper; dark is an amber lamp on graphite.
+ * They are chosen separately: blue strong enough for paper goes dull on
+ * graphite, and amber can't be read on paper. Blue and yellow also stay apart
+ * under every common type of colour blindness.
+ *
+ * --accent is reserved for "act now" and "this is you": the primary button, the
+ * active stimulus, the person's own data.
+ */
+:root {
+  color-scheme: light dark;
+
+  --surface: light-dark(#f2f3f3, #1e2124);
+  --surface-raised: light-dark(#ffffff, #292d31);
+  --ink: light-dark(#16181a, #ecedea);
+  --ink-soft: light-dark(#565b60, #a9aeb1);
+  --line: light-dark(#cfd3d5, #3d4347);
+  /* Edges of controls and empty stimulus squares: 3:1 against the surface. */
+  --edge: light-dark(#83898e, #767d82);
+  --cell-empty: light-dark(#d9dcde, #353a3e);
+  --accent: light-dark(#2230d8, #ffc233);
+  --accent-strong: light-dark(#141fa6, #ffd470);
+  --on-accent: light-dark(#ffffff, #1a1400);
+
+  /* The square unit. Sizes and gaps are multiples of it. */
+  --u: 0.5rem;
+  --quick: 120ms;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-empty: var(--cell-empty);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-transparent: transparent;
+
+  --font-sans: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.5;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-display: clamp(2rem, 1.6rem + 1.8vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-figure: clamp(6rem, 4rem + 9vw, 11rem);
+  --text-figure--line-height: 0.9;
+
+  --radius-*: initial;
+  --shadow-*: initial;
+}
+
+@layer base {
+  html {
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "tnum", "kern";
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  a,
+  summary,
+  label {
+    touch-action: manipulation;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  /* Headings take focus when a screen changes, so readers hear it. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Set before the first paint, so the page doesn't move for someone returning. */
+.returning {
+  display: none;
+}
+:root[data-returning] .returning {
+  display: block;
+  @media (width >= 48rem) {
+    display: grid;
+  }
+}
+
+/* During a run only the task is on screen. */
+:root[data-running] body > header,
+:root[data-running] body > .skip-link {
+  display: none;
+}
+
+@utility prose-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: var(--edge);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --quick: 0ms;
+  }
+  .breath {
+    transform: none !important;
+  }
+}
+:root[data-motion="reduce"] .breath {
+  transform: none !important;
+}
+:root[data-motion="reduce"] {
+  --quick: 0ms;
+}
