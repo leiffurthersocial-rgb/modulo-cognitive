@@ -114,7 +114,7 @@ export function ToolShell({
               <tool.Setup config={config} onChange={change} />
             </div>
           )}
-          <Button variant="primary" className="mt-10 min-w-40" disabled={!tool} onClick={begin}>
+          <Button variant="primary" className="mt-10 min-w-40" disabled={!previous} onClick={begin}>
             {copy.start}
           </Button>
           <p className="mt-4 min-h-6 text-small text-soft" role="status">

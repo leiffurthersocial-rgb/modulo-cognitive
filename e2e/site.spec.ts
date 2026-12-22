@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { activities } from "@/activities/registry";
 import { openActivity, seedSession } from "./helpers";
 
 const pages = ["/", "/activities/simple-reaction", "/progress", "/what-it-trains", "/science", "/settings"];
@@ -79,4 +80,20 @@ test("delete everything asks first, then removes results", async ({ page }) => {
   await expect(page.getByText("Everything was deleted.")).toBeVisible();
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.getByText(/^Last \d/)).toHaveCount(0);
+});
+
+test("an activity's introduction doesn't move while the page loads", async ({ browser, baseURL }, info) => {
+  // Only the engine and the screen matter here, so both pages share them.
+  const { viewport } = info.project.use;
+  const top = async (id: string, javaScriptEnabled: boolean) => {
+    const context = await browser.newContext({ baseURL, viewport, javaScriptEnabled, serviceWorkers: "block" });
+    const page = await context.newPage();
+    await page.goto(`/activities/${id}`);
+    const start = page.getByRole("button", { name: "Start", exact: true });
+    if (javaScriptEnabled) await expect(start).toBeEnabled();
+    const box = await start.boundingBox();
+    await context.close();
+    return Math.round(box!.y);
+  };
+  for (const { id } of activities) expect(await top(id, true), id).toBe(await top(id, false));
 });

@@ -226,7 +226,7 @@ export function ActivityShell({
             <Button
               variant="primary"
               className="min-w-40"
-              disabled={!activity}
+              disabled={!previous}
               onClick={() => start(familiar ? "run" : "practice")}
             >
               {copy.start}
