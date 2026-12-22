@@ -25,7 +25,7 @@ Small choices made while building, newest milestone last.
 - Onset is the timestamp of the frame that paints the square. The panel shows it a little later, by an amount a page can't measure. The interface says so.
 - Hiding the tab during a run stops it and saves nothing. If the run was already paused or counting down, it stays paused, since nothing was being timed.
 - Safari rounds event times to whole milliseconds, and iPads in Low Power Mode draw 30 frames a second. Both add noise to single trials.
-- **Not tested on real Safari.** The build machine can only run Chromium, so the iPad tests are Chromium with an iPad's screen and touch input.
+- **Not tested on real Safari.** The iPad tests used Chromium until milestone 6, which added WebKit.
 
 ### Design
 
@@ -44,7 +44,7 @@ Small choices made while building, newest milestone last.
 
 ### Sources
 
-Checked through PubMed, which lists each DOI. The build machine can't reach doi.org, so the links themselves still need a click.
+Checked through PubMed, which lists each DOI. The links themselves were checked in milestone 6.
 
 | Paper | Read |
 | --- | --- |
@@ -156,3 +156,5 @@ All on PubMed, abstracts only.
 - **Presses count once.** A run can end on the press itself, with the finger still down. The click that follows when it lifts is discarded, or it would land on a button of the results screen.
 - **The meditation timer** is woken by the audio clock when a tab's timers are frozen. If that clock runs fast and wakes it early, it sets another wake-up.
 - **First visits** don't read the results database for the home page. That cut the page's blocking time in the local Lighthouse runs from 190 to 580 ms down to 100 to 130 ms.
+- **WebKit**, the engine behind Safari, now runs the whole suite with an iPad's settings. Offline use was checked there by stopping the server. It isn't Safari itself: silent mode, real touch and sound still need a real iPad.
+- **DOIs**: all 15 were opened through doi.org and compared with Crossref. Each leads to the paper named on the site.

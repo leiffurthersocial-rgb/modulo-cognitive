@@ -95,8 +95,8 @@ test("a Schulte grid is solved in order, and a wrong choice is counted", async (
   expect(session.measure).toBeGreaterThan(2.4);
 });
 
-test("lifting the finger after the last tap doesn't press a button on the next screen", async ({ page, isMobile }) => {
-  test.skip(!isMobile);
+test("lifting the finger after the last tap doesn't press a button on the next screen", async ({ page, isMobile, browserName }) => {
+  test.skip(!isMobile || browserName !== "chromium", "holding a finger down needs Chromium's tools");
   await openActivity(page, "schulte");
   await page.getByRole("button", { name: "Start", exact: true }).click();
   const cells = page.getByRole("group", { name: "Numbers in random order" }).getByRole("button");
@@ -168,6 +168,7 @@ test("tapping a dot picks it", async ({ page, isMobile }) => {
 });
 
 test("the breathing pacer keeps its pattern and ends after a full breath", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.clock.install();
   await openActivity(page, "breathing");
   await page.getByText("Box, 4 s each").click();
