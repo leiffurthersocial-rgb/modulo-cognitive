@@ -47,11 +47,11 @@ test("theme is remembered and applied before the page is drawn", async ({ page }
 
 test("a changed key is used by the activity", async ({ page }) => {
   await page.goto("/settings");
-  await page.getByRole("button", { name: /Change key/ }).click();
+  await page.getByRole("button", { name: /Simple reaction time.*Change key/ }).click();
   await page.keyboard.press("Enter");
   await expect(page.getByText("That key is needed elsewhere")).toBeVisible();
   await page.keyboard.press("f");
-  await expect(page.getByRole("button", { name: /Change key/ })).toHaveText("F");
+  await expect(page.getByRole("button", { name: /Simple reaction time.*Change key/ })).toHaveText("F");
   await openActivity(page);
   await expect(page.locator("kbd")).toHaveText("F");
   await page.getByRole("button", { name: "Start", exact: true }).click();
@@ -62,9 +62,9 @@ test("a changed key is used by the activity", async ({ page }) => {
 
 test("Space can be chosen as a key without reopening the choice", async ({ page }) => {
   await page.goto("/settings");
-  await page.getByRole("button", { name: /Change key/ }).click();
+  await page.getByRole("button", { name: /Simple reaction time.*Change key/ }).click();
   await page.keyboard.press("Space");
-  await expect(page.getByRole("button", { name: /Change key/ })).toHaveText("Space");
+  await expect(page.getByRole("button", { name: /Simple reaction time.*Change key/ })).toHaveText("Space");
 });
 
 test("delete everything asks first, then removes results", async ({ page }) => {

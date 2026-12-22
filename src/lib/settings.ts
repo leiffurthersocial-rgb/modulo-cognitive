@@ -7,11 +7,14 @@ export const SETTINGS_VERSION = 1;
 
 export type Theme = "system" | "light" | "dark";
 export type Motion = "system" | "reduce";
+export type Sound = "on" | "off";
 
 export interface Settings {
   version: typeof SETTINGS_VERSION;
   theme: Theme;
   motion: Motion;
+  /** Bells and breathing sounds. */
+  sound: Sound;
   /** "<activity>.<action>" to KeyboardEvent.code. Only changes from the default. */
   bindings: Record<string, string>;
   /** Last "Adjust" choice per activity. Each activity validates its own. */
@@ -22,6 +25,7 @@ export const defaultSettings: Settings = {
   version: SETTINGS_VERSION,
   theme: "system",
   motion: "system",
+  sound: "on",
   bindings: {},
   configs: {},
 };
@@ -54,6 +58,7 @@ export function parseSettings(raw: string | null): Settings {
     version: SETTINGS_VERSION,
     theme: d.theme === "light" || d.theme === "dark" ? d.theme : "system",
     motion: d.motion === "reduce" ? "reduce" : "system",
+    sound: d.sound === "off" ? "off" : "on",
     bindings: isObject(d.bindings)
       ? Object.fromEntries(
           Object.entries(d.bindings).filter((e): e is [string, string] => typeof e[1] === "string"),
@@ -90,6 +95,9 @@ function publish(next: Settings) {
   applyToDocument(next);
   listeners.forEach((listener) => listener());
 }
+
+/** For code outside React. */
+export const getSettings = read;
 
 export function updateSettings(change: Partial<Omit<Settings, "version">>) {
   const next = { ...read(), ...change };

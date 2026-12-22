@@ -50,7 +50,46 @@ Checked through PubMed, which lists each DOI. The build machine can't reach doi.
 | --- | --- |
 | Woods et al. 2015 | Full text retrieved; abstract and the passages on practice and hardware delay read |
 | Simons et al. 2016 | Abstract only; full text is not open access |
-| Melby-Lervåg et al. 2016 | Abstract only; full text available and still to be read before the n-back copy |
+| Melby-Lervåg et al. 2016 | Abstract and, before the n-back copy, the passages on n-back in the full text |
 | Ando et al. 2004 | Abstract only. 16 participants, called small in the copy |
 
 Gap: no source was checked for the claim that times vary with sleep, caffeine and time of day, so the copy no longer makes it.
+
+## Milestone 2
+
+### N-back
+
+- **First run** is position only at 2-back. Dual is a hard place to start.
+- **Eight positions**, the ring around the centre, and eight letters: H, I, K, L, O, Q, R, T. No two rhyme.
+- **Six targets and four lures** per stream, both exact. A lure repeats the item one step too early or too late. At 1-back only "too late" exists. The generator draws again if a lure doesn't fit, and avoids accidental lures.
+- **Errors** are misses plus false alarms, counted per stream.
+- **A pause restarts the block** with a new sequence, because pausing clears what was held in mind.
+- **Levels are kept per mode.** Going from 4-back position to dual starts dual at its own level.
+- **Letters** are made with Flite's `slt` voice. Its licence allows free use and distribution. They are trimmed to 0.3 to 0.5 s and scheduled on the audio clock. *I couldn't listen to them*, so they need a human ear.
+
+### Keep Writing
+
+- **Hidden tab:** the clock keeps running and the introduction says so. Pausing it would be a way around the limit.
+- **Deleting doesn't hold off the limit**, pasting and undo are blocked until the goal, and a held key is ignored.
+- **The first quarter of the limit shows no fade.** A pause that short is normal typing.
+- **Quitting erases and saves nothing.** The button says so.
+- **After the goal** the browser asks before closing the page, until the text has been copied or downloaded.
+- **Label:** Wellbeing, since it is done for the habit. It has no source, and the copy says that none was found.
+
+### Meditation timer
+
+- **The end** comes from wall-clock time. The audio clock wakes a slowed-down tab, so it doesn't depend on page timers.
+- **The ring is square**, like everything else here.
+- **Ending before 30 s** counts as a false start and isn't saved. Later than that, the time actually spent is saved.
+- **Interval bells** use the start bell, or the chime if that is off. None falls on the end.
+
+### Technical
+
+- **Home page text.** One client component importing `en.ts` shipped every text to the home page. Client components there now receive text as props.
+
+### Sources added
+
+| Paper | Read |
+| --- | --- |
+| Soveri et al. 2017 | Abstract |
+| Goyal et al. 2014 | Abstract |

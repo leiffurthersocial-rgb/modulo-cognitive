@@ -32,6 +32,20 @@ export const sources = {
     journal: "Perceptual and Motor Skills",
     doi: "10.2466/pms.98.3.897-900",
   },
+  soveri2017: {
+    authors: "Soveri, Antfolk, Karlsson, Salo and Laine",
+    year: 2017,
+    title: "Working memory training revisited: A multi-level meta-analysis of n-back training studies",
+    journal: "Psychonomic Bulletin & Review",
+    doi: "10.3758/s13423-016-1217-0",
+  },
+  goyal2014: {
+    authors: "Goyal and colleagues",
+    year: 2014,
+    title: "Meditation programs for psychological stress and well-being: a systematic review and meta-analysis",
+    journal: "JAMA Internal Medicine",
+    doi: "10.1001/jamainternmed.2013.13018",
+  },
 } as const;
 
 export type SourceId = keyof typeof sources;

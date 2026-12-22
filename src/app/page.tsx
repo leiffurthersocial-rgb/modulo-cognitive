@@ -37,7 +37,7 @@ export default function HomePage() {
                     <p className="text-soft">{a.description}</p>
                     <p className="mt-1 flex gap-x-4 text-small text-soft">
                       <span>{home.minutes(a.minutes)}</span>
-                      <LastMeasure activity={a.id} unit={a.measure.unit} />
+                      <LastMeasure activity={a.id} unit={a.measure.unit} label={home.last} />
                     </p>
                   </div>
                   <a

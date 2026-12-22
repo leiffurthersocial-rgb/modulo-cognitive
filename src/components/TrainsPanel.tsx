@@ -26,8 +26,12 @@ export function TrainsPanel({ meta }: { meta: ActivityMeta }) {
           </div>
         ))}
       </dl>
-      <h3 className="mt-6 mb-2 font-semibold">{copy.sources}</h3>
-      <SourceList ids={meta.sources} />
+      {meta.sources.length > 0 && (
+        <>
+          <h3 className="mt-6 mb-2 font-semibold">{copy.sources}</h3>
+          <SourceList ids={meta.sources} />
+        </>
+      )}
     </div>
   );
 }

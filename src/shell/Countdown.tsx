@@ -7,7 +7,7 @@ import { startFrameLoop } from "@/lib/timing";
 const STEP_MS = 800;
 const FROM = 3;
 
-export function Countdown({ label, onDone }: { label: string | null; onDone: () => void }) {
+export function Countdown({ label, onDone }: { label: (string | null | undefined)[]; onDone: () => void }) {
   const [left, setLeft] = useState(FROM);
   const done = useRef(onDone);
   useEffect(() => {
@@ -31,7 +31,7 @@ export function Countdown({ label, onDone }: { label: string | null; onDone: () 
 
   return (
     <div className="flex flex-col items-center gap-6" data-testid="countdown">
-      <p className="text-soft">{label ?? copy.countdownLabel}</p>
+      <p className="text-soft">{label.filter(Boolean).join(", ") || copy.countdownLabel}</p>
       <p className="text-figure font-medium" aria-live="assertive">
         {left}
       </p>

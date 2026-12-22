@@ -80,6 +80,11 @@ export async function addSession(record: SessionRecord): Promise<void> {
   await run("readwrite", (store) => store.add(record));
 }
 
+/** Replaces a session saved earlier, matched by id. */
+export async function replaceSession(record: SessionRecord): Promise<void> {
+  await run("readwrite", (store) => store.put(record));
+}
+
 /** Oldest first. */
 export function listSessions(activity: string): Promise<SessionRecord[]> {
   return run<SessionRecord[]>("readonly", (store) =>

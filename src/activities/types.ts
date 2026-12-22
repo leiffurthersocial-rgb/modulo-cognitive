@@ -21,6 +21,8 @@ export interface ActivityMeta {
   /** Typical length, used by the home page and the daily session. */
   minutes: number;
   glyph: Glyph;
+  /** "timed" has practice, countdown and pause. "tool" goes straight in. */
+  shell: "timed" | "tool";
   /** Shown before starting. "{respond}" becomes that action's current key. */
   instructions: readonly string[];
   actions: readonly ActionDef[];
@@ -32,6 +34,7 @@ export interface ActivityMeta {
 
 export interface StageProps<Config, Result> {
   config: Config;
+  mode: "practice" | "run";
   seed: number;
   /** False during the countdown and while paused. Timing must not advance. */
   running: boolean;
@@ -46,12 +49,51 @@ export interface ActivityModule<Config, Result> {
   /** Turns stored or missing options into valid ones. */
   parseConfig: (stored: unknown) => Config;
   practiceConfig: (config: Config) => Config;
+  /** Fills in what depends on earlier runs, such as an adaptive level. Oldest run first. */
+  prepare?: (config: Config, previous: SessionRecord[]) => Config;
+  /** Replaces meta.instructions once the options are known. */
+  instructions?: (config: Config) => readonly string[];
+  /** Shown above the countdown, for example "2-back". */
+  label?: (config: Config) => string;
+  /** Replaces the usual note on the pause screen. */
+  pausedNote?: string;
+  /** True if results are reaction times, so the shell explains input lag. */
+  timesReactions?: boolean;
+  /** True if the run can't work without sound, which browsers allow only after a click. */
+  needsSound?: (config: Config) => boolean;
   measure: (result: Result) => number;
   Adjust?: ComponentType<{ config: Config; onChange: (config: Config) => void }>;
   Stage: ComponentType<StageProps<Config, Result>>;
-  Results: ComponentType<{ result: Result; input: InputSource; previous: SessionRecord[] }>;
+  Results: ComponentType<{
+    result: Result;
+    config: Config;
+    input: InputSource;
+    previous: SessionRecord[];
+  }>;
+}
+
+/** For activities without practice or timing: the writing and calm tools. */
+export interface ToolModule<Config, Result> {
+  parseConfig: (stored: unknown) => Config;
+  measure: (result: Result) => number;
+  instructions?: (config: Config) => readonly string[];
+  /** True if the tool may play sound, which browsers allow only after a click. */
+  sound?: boolean;
+  /** The one choice worth seeing at once. */
+  Setup?: ComponentType<{ config: Config; onChange: (config: Config) => void }>;
+  Adjust?: ComponentType<{ config: Config; onChange: (config: Config) => void }>;
+  /** Fills the screen until `onFinish`. Null means there is nothing to report. */
+  Run: ComponentType<{ config: Config; onFinish: (result: Result | null) => void }>;
+  /** `onUpdate` replaces the saved result, for a note added afterwards. */
+  Results: ComponentType<{
+    result: Result;
+    previous: SessionRecord[];
+    onUpdate: (result: Result) => void;
+  }>;
 }
 
 // The shell treats every activity alike and never looks inside these two.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyActivityModule = ActivityModule<any, any>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type AnyToolModule = ToolModule<any, any>;

@@ -4,6 +4,7 @@ import { activities, getActivity } from "@/activities/registry";
 import { TrainsPanel } from "@/components/TrainsPanel";
 import { pageMetadata } from "@/lib/metadata";
 import { ActivityShell } from "@/shell/ActivityShell";
+import { ToolShell } from "@/shell/ToolShell";
 
 export const dynamicParams = false;
 
@@ -23,8 +24,9 @@ export default async function ActivityPage({ params }: Props) {
   const meta = getActivity((await params).id);
   if (!meta) notFound();
   const { id, name, description, glyph, instructions, actions } = meta;
+  const Shell = meta.shell === "tool" ? ToolShell : ActivityShell;
   return (
-    <ActivityShell
+    <Shell
       meta={{ id, name, description, glyph, instructions, actions }}
       trains={<TrainsPanel meta={meta} />}
     />

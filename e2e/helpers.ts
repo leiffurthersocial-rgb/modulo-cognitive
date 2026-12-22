@@ -53,7 +53,25 @@ export async function seedSession(page: Page, measure: number, input: string) {
   );
 }
 
-export async function openActivity(page: Page) {
-  await page.goto("/activities/simple-reaction");
+/** Every saved session, straight from the database. */
+export async function storedSessions(page: Page) {
+  return page.evaluate(
+    () =>
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      new Promise<any[]>((resolve) => {
+        const open = indexedDB.open("modulo");
+        open.onsuccess = () => {
+          const all = open.result.transaction("sessions").objectStore("sessions").getAll();
+          all.onsuccess = () => {
+            open.result.close();
+            resolve(all.result);
+          };
+        };
+      }),
+  );
+}
+
+export async function openActivity(page: Page, id = "simple-reaction") {
+  await page.goto(`/activities/${id}`);
   await expect(page.getByRole("button", { name: "Start", exact: true })).toBeEnabled();
 }

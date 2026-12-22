@@ -2,7 +2,8 @@
  * All interface text. To add German, copy this file to de.ts, type it as
  * `typeof import("./en")`, and translate.
  *
- * Grouped into separate exports so that each page only ships what it uses.
+ * A client component that imports this file ships all of it. That is fine on
+ * activity pages, but on the home page client components take text as props.
  */
 
 export const site = {
@@ -86,6 +87,7 @@ export const shell = {
   startAgain: "Start again",
   back: "Back to the introduction",
   runAgain: "Run again",
+  newSession: "New session",
   allActivities: "All activities",
   saved: "Saved on this device.",
   saving: "Saving",
@@ -168,6 +170,183 @@ export const simpleReaction = {
   trendTitle: (input: string) => `Your runs with ${input}`,
 };
 
+export const nBack = {
+  meta: {
+    name: "N-back",
+    description: "Spot when something repeats from a few steps earlier.",
+    instructions: ["Watch a series of squares and respond when one repeats from a set number of steps earlier."],
+    trains: {
+      skill: "Holding the last few items in mind, in order, and replacing the oldest each time a new one arrives.",
+      dailyLife: "Following a spoken list of directions while still remembering the previous turn.",
+      evidence:
+        "A 2017 analysis of 33 controlled trials found medium gains on other n-back tasks. Gains on other memory tasks and on reasoning were very small. A 2016 analysis found that the apparent effect on reasoning became negligible once one problematic study was removed.",
+      howToUse: "Two or three blocks, about five minutes. Stop when you notice yourself guessing.",
+    },
+  },
+  measure: "Level",
+  unit: "-back",
+  level: (n: number) => `${n}-back`,
+  modes: { position: "Position", letter: "Letter", dual: "Dual" },
+  streams: { position: "Position", letter: "Letter" },
+  match: { position: "Position match", letter: "Letter match" },
+  instructions: (mode: "position" | "letter" | "dual", n: number) => {
+    const back = n === 1 ? "one step earlier" : `${n} steps earlier`;
+    return [
+      mode === "position"
+        ? "Squares fill one at a time, every 3 seconds."
+        : mode === "letter"
+          ? "You hear a letter every 3 seconds."
+          : "Every 3 seconds a square fills and you hear a letter.",
+      ...(mode !== "letter" ? [`Press {position} or tap the button when the position is the same as ${back}.`] : []),
+      ...(mode !== "position" ? [`Press {letter} or tap the button when the letter is the same as ${back}.`] : []),
+      "Do nothing when it isn’t.",
+      ...(mode === "dual" ? ["Judge the two separately. Sometimes both match."] : []),
+    ];
+  },
+  grid: "Squares fill one at a time around the centre",
+  soundFailed: "The spoken letters didn’t load. Pause, quit, and check your connection.",
+  verdicts: {
+    hit: (stream: string) => `${stream}: matched, and you responded`,
+    miss: (stream: string) => `${stream}: matched, no response`,
+    falseAlarm: (stream: string) => `${stream}: didn’t match, but you responded`,
+    rejection: () => "",
+  },
+  pausedNote: "A pause clears what you were holding in mind, so the block starts again from the beginning.",
+  hits: "Hits",
+  misses: "Misses",
+  falseAlarms: "False alarms",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  next: (level: number, next: number) =>
+    next > level
+      ? `Next block: ${next}-back. You made fewer than 3 errors.`
+      : next < level
+        ? `Next block: ${next}-back. You made more than 5 errors.`
+        : `Next block: ${next}-back again.`,
+  trendTitle: "Level in each of your runs in this mode",
+  mode: "Mode",
+  soundNote: "Letters are spoken. On an iPad or iPhone, turn silent mode off.",
+  testSound: "Play a letter",
+  difficulty: "Level",
+  adaptive: "Follows your results",
+  fixed: "Fixed",
+  steps: "Steps back",
+};
+
+export const keepWriting = {
+  meta: {
+    name: "Keep Writing",
+    description: "Write without stopping. Stop for too long and the text is erased.",
+    instructions: ["Write without stopping. If you stop for too long, the text is erased."],
+    trains: {
+      skill: "Getting a first draft down without stopping to edit it.",
+      dailyLife: "Starting a letter or report you have been putting off.",
+      evidence:
+        "This is practice in drafting without self-editing, not a proven cognitive exercise. We found no study of writing under threat of erasure that we could check, so we make no claim beyond that.",
+      howToUse:
+        "Five minutes on one subject. Treat what comes out as raw material, and edit it later somewhere else.",
+    },
+  },
+  measure: "Words",
+  instructions: (idle: number, gentle: boolean) => [
+    "The clock starts with your first keystroke.",
+    ...(gentle
+      ? [`If you stop typing for ${idle} seconds, the text is locked for 60 seconds. Nothing is lost.`]
+      : [
+          `If you stop typing for ${idle} seconds, everything you wrote is erased. It can’t be undone or recovered, by you or by us.`,
+        ]),
+    "Deleting doesn’t count as typing. Pasting and undo are off until you reach the goal.",
+    "The clock keeps running if you switch tabs or apps.",
+    "Once you reach the goal, the text is safe and you can copy or download it. We never store or send it.",
+  ],
+  goal: "Goal",
+  goalKinds: { time: "Time", words: "Words" },
+  amount: { time: "Minutes", words: "Number of words" },
+  idle: "Longest pause",
+  seconds: (n: number) => `${n} s`,
+  stopping: "When you stop",
+  erase: "Erase the text",
+  lock: "Lock it for 60 seconds",
+  sight: "While writing",
+  open: "Show everything",
+  blind: "Blur all but the current line",
+  prompt: "Starting prompt",
+  promptOn: "Suggest one",
+  promptOff: "None",
+  anotherPrompt: "Another prompt",
+  field: "Your text",
+  placeholder: "The clock starts when you type.",
+  timeLeft: (clock: string) => `${clock} to go`,
+  wordsLeft: (n: number, goal: number) => `${n} of ${goal} words`,
+  warning: "Keep typing",
+  locked: (s: number) => `Locked. Opens in ${s} s.`,
+  safe: "Goal reached. Your text is safe while this page is open.",
+  leave: "Leave",
+  quit: "Quit and erase",
+  copy: "Copy",
+  copied: "Copied",
+  copyFailed: "Copying was blocked. Select the text and copy it yourself.",
+  download: (kind: string) => `Download .${kind}`,
+  fileName: "keep-writing",
+  finish: "Finish",
+  discard: "Finish without keeping the text",
+  resultWords: "Words",
+  erased: "You stopped for too long, so the text was erased.",
+  reached: "Goal reached.",
+  time: "Writing time",
+  pace: "Words a minute",
+  trendTitle: "Words in each of your sessions",
+};
+
+export const bells = {
+  options: { bowl: "Bowl", bell: "Bell", chime: "Chime", none: "None" },
+  play: "Play",
+};
+
+export const meditation = {
+  meta: {
+    name: "Meditation timer",
+    description: "A quiet timer with bells.",
+    instructions: [
+      "Sit comfortably and let the timer keep the time.",
+      "Keep this page open. If you lock the screen, your device may silence the bells and stop the timer until you return.",
+      "On an iPad or iPhone, turn silent mode off to hear the bells.",
+    ],
+    trains: {
+      skill: "Sitting still and returning your attention to one thing, such as the breath, whenever it wanders.",
+      dailyLife: "Noticing that you are rehearsing an argument, and letting it go.",
+      evidence:
+        "A 2014 review of 47 trials found small to moderate improvements in anxiety and low mood after mindfulness programmes, but no evidence that they beat other active treatments. Evidence on attention was insufficient or showed no effect. Those programmes were taught over weeks, which a timer is not.",
+      howToUse: "Start with 5 or 10 minutes, whenever it suits you.",
+    },
+  },
+  measure: "Minutes",
+  length: "Minutes",
+  custom: "Other",
+  customLabel: "Minutes, 1 to 180",
+  warmup: "Time to settle first",
+  none: "None",
+  seconds: (n: number) => `${n} s`,
+  interval: "Bell every",
+  minutes: (n: number) => `${n} min`,
+  startBell: "Start bell",
+  endBell: "End bell",
+  ring: "Progress ring",
+  show: "Show",
+  hide: "Hide",
+  hideRing: "Hide the ring",
+  showRing: "Show the ring",
+  settling: "Settle in",
+  progress: "Progress",
+  end: "End now",
+  noLock: "This browser can’t keep the screen on. Set your device not to sleep.",
+  resultLabel: "Time meditated",
+  early: (planned: string) => `Ended early. You had planned ${planned}.`,
+  note: "Note",
+  noteHint: "One line, if you like. It stays on this device.",
+  saveNote: "Save note",
+  earlierNotes: "Earlier notes",
+};
+
 export const settingsCopy = {
   title: "Settings",
   description: "Theme, motion, keys and the data stored on this device.",
@@ -175,6 +354,9 @@ export const settingsCopy = {
   themes: { system: "Match device", light: "Light", dark: "Dark" },
   motion: "Motion",
   motions: { system: "Match device", reduce: "Reduced" },
+  sound: "Bells and breathing sounds",
+  sounds: { on: "On", off: "Off" },
+  soundBody: "Spoken letters in n-back always play, because the task needs them.",
   keys: "Keys",
   keysBody: "Choose a key, then press the one you want instead. Escape cancels.",
   pressKey: "Press a key",

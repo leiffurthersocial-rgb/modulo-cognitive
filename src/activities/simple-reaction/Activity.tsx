@@ -145,6 +145,7 @@ const activity: ActivityModule<ReactionConfig, ReactionResult> = {
     return { trials: TRIAL_OPTIONS.find((n) => n === trials) ?? 10 };
   },
   practiceConfig: () => ({ trials: PRACTICE_TRIALS }),
+  timesReactions: true,
   measure: (result) => result.medianMs,
   Adjust: ({ config, onChange }) => (
     <Choice

@@ -4,7 +4,7 @@ import { brotliCompressSync, gzipSync } from "node:zlib";
 import { chromium } from "@playwright/test";
 
 const base = process.argv[2] ?? "http://localhost:3000";
-const paths = ["/", "/activities/simple-reaction", "/science", "/settings"];
+const paths = ["/", "/activities/simple-reaction", "/activities/n-back", "/activities/keep-writing", "/activities/meditation", "/science", "/settings"];
 
 const browser = await chromium.launch();
 let home = new Set();

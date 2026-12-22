@@ -18,12 +18,15 @@ export function TrendChart({
   middle,
   title,
   format,
+  whole = false,
 }: {
   values: readonly number[];
   /** The median to draw, usually of the runs before the latest. */
   middle: number;
   title: string;
   format: (value: number) => string;
+  /** For measures that only take whole numbers, such as levels. */
+  whole?: boolean;
 }) {
   const [ref, width] = useWidth<HTMLDivElement>();
   const [active, setActive] = useState<number | null>(null);
@@ -31,7 +34,7 @@ export function TrendChart({
   const low = Math.min(middle, ...values);
   const high = Math.max(middle, ...values);
   // Leave room so that ordinary variation doesn't look like a cliff.
-  const margin = Math.max((high - low) * 0.25, middle * 0.08);
+  const margin = Math.max((high - low) * 0.25, middle * 0.08, whole ? 0.6 : 0);
   const bottom = low - margin;
   const top = high + margin;
   const x = (i: number) => LEFT + (i * (width - LEFT - RIGHT)) / Math.max(1, values.length - 1);
@@ -71,7 +74,7 @@ export function TrendChart({
             onPointerDown={(e) => pick(e.clientX, e.currentTarget)}
             onPointerLeave={() => setActive(null)}
           >
-            {ticks(bottom, top, 3).map((t) => (
+            {ticks(bottom, top, 3).filter((t) => !whole || Number.isInteger(t)).map((t) => (
               <g key={t}>
                 <line x1={LEFT} x2={width} y1={y(t)} y2={y(t)} className="stroke-line" />
                 <text x={0} y={y(t) + 5} className="fill-soft text-small">

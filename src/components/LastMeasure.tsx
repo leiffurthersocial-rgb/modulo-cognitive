@@ -1,10 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { home } from "@/copy/en";
 import { listSessions } from "@/lib/sessions";
 
-export function LastMeasure({ activity, unit }: { activity: string; unit: string }) {
+/** "284 ms" and "3-back": a unit that begins with a hyphen joins the number. */
+export function formatMeasure(value: number, unit: string) {
+  const number = value < 20 ? Math.round(value * 10) / 10 : Math.round(value);
+  return unit.startsWith("-") ? `${number}${unit}` : `${number} ${unit}`;
+}
+
+/** Takes its text as a prop: importing en.ts here would put every text on the home page. */
+export function LastMeasure({ activity, unit, label }: { activity: string; unit: string; label: string }) {
   const [last, setLast] = useState<number | null>(null);
   useEffect(() => {
     listSessions(activity).then(
@@ -15,7 +21,7 @@ export function LastMeasure({ activity, unit }: { activity: string; unit: string
   if (last === null) return null;
   return (
     <span>
-      {home.last} {Math.round(last)} {unit}
+      {label} {formatMeasure(last, unit)}
     </span>
   );
 }
