@@ -10,7 +10,7 @@ import { bells, meditation as copy } from "@/copy/en";
 import { getAudio, unlockAudio } from "@/lib/audio";
 import { bellNames, strike, type BellName } from "@/lib/bells";
 import { clock } from "@/lib/format";
-import { getSettings } from "@/lib/settings";
+import { getSettings, useSettings } from "@/lib/settings";
 import { useWakeLock } from "@/lib/useWakeLock";
 import { plannedMs, position, strikes, type MeditationConfig, type MeditationResult } from "./engine";
 
@@ -162,6 +162,7 @@ const Run: ToolModule<MeditationConfig, MeditationResult>["Run"] = ({ config, on
 
 const Results: ToolModule<MeditationConfig, MeditationResult>["Results"] = ({ result, previous, onUpdate }) => {
   const id = useId();
+  const { tracking } = useSettings();
   const [note, setNote] = useState(result.note);
   const notes = previous.filter((s) => (s.result as MeditationResult).note).slice(-3).reverse();
   return (
@@ -170,7 +171,7 @@ const Results: ToolModule<MeditationConfig, MeditationResult>["Results"] = ({ re
         <Figure value={clock(result.meditatedMs)} unit="" label={copy.resultLabel} />
         {!result.completed && <p className="mt-6 text-soft">{copy.early(clock(result.plannedMs))}</p>}
       </div>
-      <form
+      {tracking === "on" && <form
         onSubmit={(event) => {
           event.preventDefault();
           onUpdate({ ...result, note: note.trim() });
@@ -196,7 +197,7 @@ const Results: ToolModule<MeditationConfig, MeditationResult>["Results"] = ({ re
             {copy.saveNote}
           </Button>
         </div>
-      </form>
+      </form>}
       {notes.length > 0 && (
         <section>
           <h2 className="font-semibold">{copy.earlierNotes}</h2>

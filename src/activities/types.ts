@@ -3,7 +3,7 @@ import type { Glyph } from "@/components/Glyph";
 import type { InputSource, SessionRecord } from "@/lib/sessions";
 import type { SourceId } from "@/copy/sources";
 
-export type Category = "memory" | "speed" | "attention" | "reasoning" | "search" | "writing" | "calm";
+export type Category = "memory" | "learning" | "speed" | "attention" | "reasoning" | "search" | "writing" | "calm";
 export type Evidence = "practice" | "transfer" | "wellbeing";
 
 export interface ActionDef {

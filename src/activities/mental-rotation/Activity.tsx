@@ -2,12 +2,12 @@
 
 import type { ActivityModule } from "@/activities/types";
 import { Facts, Figure } from "@/components/Figure";
+import { PointChart } from "@/components/PointChart";
 import { TrendChart } from "@/components/TrendChart";
 import { mentalRotation as copy, trialStage } from "@/copy/en";
 import { measuresOf } from "@/lib/sessions";
 import { median } from "@/lib/stats";
 import { TrialStage } from "@/shell/TrialStage";
-import { AngleChart } from "./AngleChart";
 import { SHAPES, TIMING, generateTrials, score, type RotationConfig, type RotationResult } from "./engine";
 
 /** Drawn about the middle of the shape, so a turn doesn't shift it. */
@@ -74,7 +74,14 @@ const Results: ActivityModule<RotationConfig, RotationResult>["Results"] = ({ re
           ...(earlier.length > 0 ? [{ label: copy.usual, value: copy.seconds(median(earlier)) }] : []),
         ]}
       />
-      <AngleChart points={result.byAngle} />
+      <PointChart
+        points={result.byAngle.map((p) => ({ x: p.angle, y: p.medianMs, label: copy.angle(p.angle) }))}
+        title={copy.chartTitle}
+        summary={result.byAngle
+          .map((p) => copy.chartItem(p.angle, p.medianMs === null ? null : copy.seconds(p.medianMs)))
+          .join(", ")}
+        format={copy.seconds}
+      />
       {earlier.length > 0 && result.medianMs !== null && (
         <TrendChart
           values={[...earlier, result.medianMs]}

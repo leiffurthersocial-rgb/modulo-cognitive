@@ -7,14 +7,17 @@ import { isBindable, keyLabel } from "@/lib/keys";
 import { readBackup, writeBackup } from "@/lib/backup";
 import { download } from "@/lib/download";
 import { allSessions, clearSessions, importSessions } from "@/lib/sessions";
-import { clearSettings, getSettings, replaceSettings, updateSettings, useSettings, type Motion, type Palette, type Sound, type Theme } from "@/lib/settings";
+import { clearSettings, getSettings, replaceSettings, updateSettings, useSettings, type Motion, type Palette, type Sound, type Theme, type Tracking } from "@/lib/settings";
 import { Button } from "./Button";
+import { Checks } from "./Checks";
 import { Choice } from "./Choice";
 
 const options = <T extends string>(labels: Record<T, string>) =>
   (Object.keys(labels) as T[]).map((value) => ({ value, label: labels[value] }));
 
-export function SettingsForm({ activities }: { activities: Pick<ActivityMeta, "id" | "name" | "actions">[] }) {
+type Item = Pick<ActivityMeta, "id" | "name" | "actions">;
+
+export function SettingsForm({ activities }: { activities: Item[] }) {
   const settings = useSettings();
   return (
     <div className="mt-8 divide-y divide-line sm:mt-12">
@@ -55,7 +58,31 @@ export function SettingsForm({ activities }: { activities: Pick<ActivityMeta, "i
         </Choice>
       </Row>
       <Row>
-        <Keys activities={activities} />
+        <Choice<Tracking>
+          label={copy.untracked}
+          value={settings.tracking}
+          options={[
+            { value: "on", label: copy.untrackedOff },
+            { value: "off", label: copy.untrackedOn },
+          ]}
+          onChange={(tracking) => updateSettings({ tracking })}
+        >
+          <p className="mt-3 max-w-[60ch] text-soft">{copy.untrackedBody}</p>
+        </Choice>
+      </Row>
+      <Row>
+        <Checks
+          label={copy.daily}
+          className="mt-3 grid gap-x-8 sm:grid-cols-2"
+          options={activities.map((a) => ({ value: a.id, label: a.name }))}
+          on={activities.map((a) => a.id).filter((id) => !settings.dailyOff.includes(id))}
+          onChange={(on) => updateSettings({ dailyOff: activities.map((a) => a.id).filter((id) => !on.includes(id)) })}
+        >
+          <p className="max-w-[60ch] text-soft">{copy.dailyBody}</p>
+        </Checks>
+      </Row>
+      <Row>
+        <Keys activities={activities.filter((a) => a.actions.length > 0)} />
       </Row>
       <Row>
         <Data />
@@ -68,7 +95,7 @@ function Row({ children }: { children: ReactNode }) {
   return <section className="py-8 first:pt-0">{children}</section>;
 }
 
-function Keys({ activities }: { activities: Pick<ActivityMeta, "id" | "name" | "actions">[] }) {
+function Keys({ activities }: { activities: Item[] }) {
   const { bindings } = useSettings();
   const [listening, setListening] = useState<string | null>(null);
   const [rejected, setRejected] = useState(false);
@@ -158,6 +185,7 @@ function Data() {
     }
   };
 
+  const { tracking } = useSettings();
   const [note, setNote] = useState("");
   const chooser = useRef<HTMLInputElement>(null);
 
@@ -234,7 +262,7 @@ function Data() {
         </Button>
       )}
       <p role="status" className="mt-3 min-h-6">
-        {step === "deleted" ? copy.deleted : step === "failed" ? copy.deleteFailed : null}
+        {step === "deleted" ? (tracking === "off" ? copy.deletedUntracked : copy.deleted) : step === "failed" ? copy.deleteFailed : null}
       </p>
     </>
   );

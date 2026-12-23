@@ -10,9 +10,7 @@ export default function SettingsPage() {
     <main id="content" className="mx-auto max-w-5xl *:max-w-3xl px-5 pt-8 pb-24 sm:px-8 sm:pt-14">
       <h1 className="text-display font-semibold">{copy.title}</h1>
       <SettingsForm
-        activities={activities
-          .filter((a) => a.actions.length > 0)
-          .map(({ id, name, actions }) => ({ id, name, actions }))}
+        activities={activities.map(({ id, name, actions }) => ({ id, name, actions }))}
       />
     </main>
   );

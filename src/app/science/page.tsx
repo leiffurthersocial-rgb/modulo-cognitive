@@ -40,7 +40,7 @@ export default function SciencePage() {
           <p>{copy.notDiagnosticBody}</p>
         </Section>
         <Section title={copy.sources}>
-          <SourceList ids={["simons2016", "melby2016"]} />
+          <SourceList ids={["simons2016", "melby2016", "rebok2014", "coe2026", "dickens2026", "rowland2014", "cepeda2006"]} />
         </Section>
       </div>
     </main>

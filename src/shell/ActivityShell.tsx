@@ -8,12 +8,13 @@ import { unlockAudio } from "@/lib/audio";
 import { newSeed } from "@/lib/random";
 import type { DailyItem } from "@/lib/daily";
 import { addSession, type InputSource, type SessionRecord } from "@/lib/sessions";
-import { updateSettings, useSettings } from "@/lib/settings";
+import { updateConfig, useSettings } from "@/lib/settings";
 import { Countdown } from "./Countdown";
 import {
   AdjustPanel,
   IntroText,
   SavingNote,
+  StartNote,
   TrainsButton,
   pageStyles,
   resolveKeys,
@@ -123,7 +124,7 @@ export function ActivityShell({
     const settle = (saving: Saving) =>
       setScreen((s) => (s.at === "results" && s.record === record ? { ...s, saving } : s));
     addSession(record).then(
-      () => settle("saved"),
+      (stored) => settle(stored ? "saved" : "off"),
       () => settle("failed"),
     );
   };
@@ -226,25 +227,21 @@ export function ActivityShell({
             <Button
               variant="primary"
               className="min-w-40"
-              disabled={!activity}
+              disabled={!previous}
               onClick={() => start(familiar ? "run" : "practice")}
             >
               {copy.start}
             </Button>
             {familiar && <Button onClick={() => start("practice")}>{copy.practise}</Button>}
           </div>
-          <p className="mt-4 min-h-6 text-small text-soft" role="status">
-            {failed ? copy.loadFailed : previous?.length === 0 ? copy.practiceNote : null}
-          </p>
+          <StartNote failed={failed} note={previous?.length === 0 ? copy.practiceNote : null} />
           <div className="mt-8 border-t border-line pt-4">
             <TrainsButton>{trains}</TrainsButton>
             {activity?.Adjust && (
               <AdjustPanel>
                 <activity.Adjust
                   config={activity.parseConfig(stored)}
-                  onChange={(next: unknown) =>
-                    updateSettings({ configs: { ...settings.configs, [meta.id]: next } })
-                  }
+                  onChange={(next: unknown) => updateConfig(meta.id, next)}
                 />
               </AdjustPanel>
             )}

@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { activities } from "@/activities/registry";
-import { dailyPlan, dayNumber } from "./daily";
+import { dailyChoices, dailyPlan, dayNumber } from "./daily";
 
 const year = Array.from({ length: 365 }, (_, i) => dailyPlan(activities, 20_000 + i));
 
@@ -23,4 +23,21 @@ it("changes at local midnight", () => {
   const before = dayNumber(new Date(2026, 4, 1, 23, 59));
   expect(dayNumber(new Date(2026, 4, 2, 0, 0))).toBe(before + 1);
   expect(dayNumber(new Date(2026, 4, 1, 0, 0))).toBe(before);
+});
+
+it("makes do with whatever is left on", () => {
+  const ids = activities.map((a) => a.id);
+  for (let kept = 1; kept <= ids.length; kept += 1) {
+    for (let from = 0; from < ids.length; from += 1) {
+      const on = Array.from({ length: kept }, (_, i) => ids[(from + i * 3) % ids.length]!);
+      const choices = dailyChoices(activities, ids.filter((id) => !on.includes(id)));
+      for (let day = 20_000; day < 20_040; day += 1) {
+        const plan = dailyPlan(choices, day);
+        expect(plan.length).toBeGreaterThanOrEqual(1);
+        expect(plan.length).toBeLessThanOrEqual(4);
+        expect(new Set(plan).size).toBe(plan.length);
+        expect(plan.every((a) => on.includes(a.id))).toBe(true);
+      }
+    }
+  }
 });

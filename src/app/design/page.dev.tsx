@@ -4,32 +4,13 @@ import { useState } from "react";
 import { Button } from "@/components/Button";
 import { Choice } from "@/components/Choice";
 import { Facts, Figure } from "@/components/Figure";
+import { activities } from "@/activities/registry";
 import { GlyphMark, LogoMark } from "@/components/Glyph";
 import { Key } from "@/components/Key";
 import { TrendChart } from "@/components/TrendChart";
 import { UnitPlot } from "@/components/UnitPlot";
 import { median, quantile } from "@/lib/stats";
 
-// Drafts for all sixteen, so the set can be judged together. Each moves into
-// its activity's meta.ts when that activity is built.
-const glyphs: [string, string][] = [
-  ["N-back", "#....#..."],
-  ["Digit span", "#..##.###"],
-  ["Block span", "##..#..##"],
-  ["Simple reaction time", "....#...."],
-  ["Choice reaction time", "...#.#..."],
-  ["Go / No-go", "####.####"],
-  ["Stroop", "##.##...#"],
-  ["Flanker", "...###..."],
-  ["Object tracking", ".#.#....#"],
-  ["Task switching", "##.....##"],
-  ["Mental rotation", "#..#..##."],
-  ["Mental arithmetic", ".#.###.#."],
-  ["Schulte grid", "########."],
-  ["Keep Writing", "#####...."],
-  ["Meditation timer", ".#.#.#.#."],
-  ["Breathing pacer", "#.#...#.#"],
-];
 const colours = [
   ["surface", "bg-surface"],
   ["raised", "bg-raised"],
@@ -73,7 +54,7 @@ export default function DesignPage() {
       </Section>
       <Section title="Glyphs">
         <ul className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-          {glyphs.map(([name, glyph]) => (
+          {activities.map(({ name, glyph }) => (
             <li key={name}>
               <GlyphMark glyph={glyph} className="mb-3 size-16" />
               {name}

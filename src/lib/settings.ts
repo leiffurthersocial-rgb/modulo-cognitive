@@ -9,6 +9,7 @@ export type Theme = "system" | "light" | "dark";
 export type Motion = "system" | "reduce";
 export type Sound = "on" | "off";
 export type Palette = "standard" | "safe";
+export type Tracking = "on" | "off";
 
 export interface Settings {
   version: typeof SETTINGS_VERSION;
@@ -18,6 +19,10 @@ export interface Settings {
   sound: Sound;
   /** Colours for tasks that are about colour. */
   palette: Palette;
+  /** "off" is the "Don't track" mode: nothing done in an activity is stored. */
+  tracking: Tracking;
+  /** Ids of activities left out of the daily session. New ones are in by default. */
+  dailyOff: readonly string[];
   /** "<activity>.<action>" to KeyboardEvent.code. Only changes from the default. */
   bindings: Record<string, string>;
   /** Last "Adjust" choice per activity. Each activity validates its own. */
@@ -30,6 +35,8 @@ export const defaultSettings: Settings = {
   motion: "system",
   sound: "on",
   palette: "standard",
+  tracking: "on",
+  dailyOff: [],
   bindings: {},
   configs: {},
 };
@@ -64,6 +71,8 @@ export function parseSettings(raw: string | null): Settings {
     motion: d.motion === "reduce" ? "reduce" : "system",
     sound: d.sound === "off" ? "off" : "on",
     palette: d.palette === "safe" ? "safe" : "standard",
+    tracking: d.tracking === "off" ? "off" : "on",
+    dailyOff: Array.isArray(d.dailyOff) ? d.dailyOff.filter((id) => typeof id === "string") : [],
     bindings: isObject(d.bindings)
       ? Object.fromEntries(
           Object.entries(d.bindings).filter((e): e is [string, string] => typeof e[1] === "string"),
@@ -104,26 +113,57 @@ function publish(next: Settings) {
 /** For code outside React. */
 export const getSettings = read;
 
-export function updateSettings(change: Partial<Omit<Settings, "version">>) {
-  const next = { ...read(), ...change };
+function store(settings: Settings) {
   try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   } catch {
     // Storage is blocked. The choice still holds until the page is closed.
   }
+}
+
+/** The "Adjust" choices as they were before tracking was turned off. */
+function storedConfigs(): Settings["configs"] {
+  try {
+    return parseSettings(localStorage.getItem(SETTINGS_KEY)).configs;
+  } catch {
+    return {};
+  }
+}
+
+export function updateSettings(change: Partial<Omit<Settings, "version" | "configs">>) {
+  const before = read();
+  const next = { ...before, ...change };
+  // Choices made while tracking was off are never written, not even later.
+  const kept = before.tracking === "off" ? storedConfigs() : before.configs;
+  store({ ...next, configs: kept });
+  publish(before.tracking === "off" && next.tracking === "on" ? { ...next, configs: kept } : next);
+}
+
+/** Remembers an activity's "Adjust" choice, or only until the page closes if tracking is off. */
+export function updateConfig(activity: string, config: unknown) {
+  const before = read();
+  const next = { ...before, configs: { ...before.configs, [activity]: config } };
+  if (next.tracking === "on") store(next);
   publish(next);
 }
 
-/** Replaces every setting, for an import. */
-export const replaceSettings = (settings: Settings) => updateSettings(settings);
+/** Replaces every setting, for an import. A file can't turn tracking back on. */
+export function replaceSettings(settings: Settings) {
+  const next = { ...settings, tracking: read().tracking };
+  store(next);
+  publish(next);
+}
 
+/** Back to the start, except that "Don't track" stays on if it was. */
 export function clearSettings() {
+  const next = { ...defaultSettings, tracking: read().tracking };
   try {
     localStorage.removeItem(SETTINGS_KEY);
   } catch {
     // Nothing was stored in the first place.
   }
-  publish(defaultSettings);
+  if (next.tracking === "off") store(next);
+  publish(next);
 }
 
 function subscribe(listener: () => void) {
