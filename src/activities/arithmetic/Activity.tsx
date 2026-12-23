@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ActivityModule, StageProps } from "@/activities/types";
+import { Checks } from "@/components/Checks";
 import { Choice } from "@/components/Choice";
 import { Facts, Figure } from "@/components/Figure";
 import { TrendChart } from "@/components/TrendChart";
@@ -144,36 +145,14 @@ const Results: ActivityModule<ArithmeticConfig, ArithmeticResult>["Results"] = (
 };
 
 function Adjust({ config, onChange }: { config: ArithmeticConfig; onChange: (config: ArithmeticConfig) => void }) {
-  const id = useId();
   return (
     <>
-      <fieldset>
-        <legend className="mb-2 font-semibold">{copy.operations}</legend>
-        <div className="flex flex-wrap gap-x-8">
-          {OPERATIONS.map((operation) => {
-            const on = config.operations.includes(operation);
-            return (
-              <label key={operation} htmlFor={`${id}${operation}`} className="flex min-h-11 cursor-pointer items-center gap-3">
-                <input
-                  id={`${id}${operation}`}
-                  type="checkbox"
-                  className="size-5 accent-ink"
-                  checked={on}
-                  // One has to stay on.
-                  disabled={on && config.operations.length === 1}
-                  onChange={() =>
-                    onChange({
-                      ...config,
-                      operations: OPERATIONS.filter((o) => (o === operation ? !on : config.operations.includes(o))),
-                    })
-                  }
-                />
-                {copy.names[operation]}
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
+      <Checks
+        label={copy.operations}
+        options={OPERATIONS.map((o) => ({ value: o, label: copy.names[o] }))}
+        on={config.operations}
+        onChange={(operations) => onChange({ ...config, operations })}
+      />
       <Choice
         label={copy.length}
         value={config.minutes}

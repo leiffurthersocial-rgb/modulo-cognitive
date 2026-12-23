@@ -3,7 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { buttonStyles } from "@/components/Button";
 import { daily as copy } from "@/copy/en";
-import { TODAY_HASH, dailyPlan, dayNumber, type DailyItem } from "@/lib/daily";
+import { useSettings } from "@/lib/settings";
+import { TODAY_HASH, dailyChoices, dailyPlan, dayNumber, type DailyItem } from "@/lib/daily";
 
 const subscribe = (listener: () => void) => {
   window.addEventListener("hashchange", listener);
@@ -19,8 +20,9 @@ export interface TodayPlace {
 /** Where this activity stands in today's session, if it was opened from it. */
 export function useToday(id: string, all: readonly DailyItem[]): TodayPlace | null {
   const inSession = useSyncExternalStore(subscribe, () => window.location.hash === TODAY_HASH, () => false);
+  const { dailyOff } = useSettings();
   if (!inSession) return null;
-  const plan = dailyPlan(all, dayNumber(new Date()));
+  const plan = dailyPlan(dailyChoices(all, dailyOff), dayNumber(new Date()));
   const at = plan.findIndex((item) => item.id === id);
   return at < 0 ? null : { position: at + 1, count: plan.length, next: plan[at + 1] ?? null };
 }

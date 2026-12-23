@@ -1,3 +1,4 @@
+import { stepLevel } from "@/lib/levels";
 import { createRandom, type Random } from "@/lib/random";
 import { median } from "@/lib/stats";
 
@@ -61,13 +62,7 @@ export interface Answered {
   ms: number;
 }
 
-/** Up after two right answers in a row at a level, down after a wrong one. */
-export function nextLevel(level: number, answered: readonly Answered[]): number {
-  const [before, last] = [answered.at(-2), answered.at(-1)];
-  if (!last) return level;
-  if (!last.correct) return Math.max(1, level - 1);
-  return before?.correct && before.level === level ? Math.min(MAX_LEVEL, level + 1) : level;
-}
+export const nextLevel = (level: number, answered: readonly Answered[]) => stepLevel(level, answered, MAX_LEVEL);
 
 export interface ArithmeticResult {
   /** Median level of the second half of the run, once it has settled. */

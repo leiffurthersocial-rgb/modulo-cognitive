@@ -7,6 +7,7 @@ import { GlyphMark } from "@/components/Glyph";
 import { Key } from "@/components/Key";
 import { shell as copy, trainsPanel } from "@/copy/en";
 import { keyLabel } from "@/lib/keys";
+import { useSettings } from "@/lib/settings";
 
 /** Only what the shell needs, so the long texts stay out of the page's data. */
 export type ShellMeta = Pick<
@@ -14,7 +15,7 @@ export type ShellMeta = Pick<
   "id" | "name" | "description" | "glyph" | "instructions" | "actions"
 >;
 
-export type Saving = "saving" | "saved" | "failed";
+export type Saving = "saving" | "saved" | "failed" | "off";
 
 export const pageStyles = "mx-auto max-w-5xl px-5 pt-8 pb-24 *:max-w-3xl sm:px-8 sm:pt-16";
 
@@ -82,10 +83,20 @@ export function TrainsButton({ children }: { children: ReactNode }) {
   );
 }
 
+/** Under Start. Says so before a run, not only after it, if nothing will be saved. */
+export function StartNote({ failed, note }: { failed: boolean; note: string | null }) {
+  const { tracking } = useSettings();
+  return (
+    <p className="mt-4 min-h-6 text-small text-soft" role="status">
+      {failed ? copy.loadFailed : [note, tracking === "off" ? copy.willNotSave : null].filter(Boolean).join(" ")}
+    </p>
+  );
+}
+
 export function SavingNote({ saving }: { saving: Saving }) {
   return (
     <p className="mt-4 min-h-6 text-small text-soft" role="status">
-      {{ saving: copy.saving, saved: copy.saved, failed: copy.notSaved }[saving]}
+      {{ saving: copy.saving, saved: copy.saved, failed: copy.notSaved, off: copy.untracked }[saving]}
     </p>
   );
 }

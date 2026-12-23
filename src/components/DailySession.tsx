@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { TODAY_HASH, dailyPlan, dayNumber, startOfDay, type DailyItem } from "@/lib/daily";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { TODAY_HASH, dailyChoices, dailyPlan, dayNumber, startOfDay, type DailyItem } from "@/lib/daily";
+import { useSettings } from "@/lib/settings";
 import { isReturning, listSessions } from "@/lib/sessions";
 import { buttonStyles } from "./Button";
 import { GlyphMark } from "./Glyph";
@@ -23,20 +24,24 @@ const never = () => () => {};
  */
 export function DailySession({ activities, text }: { activities: DailyItem[]; text: DailyText }) {
   const day = useSyncExternalStore(never, () => (isReturning() ? dayNumber(new Date()) : null), () => null);
+  const { dailyOff } = useSettings();
+  const plan = useMemo(
+    () => (day === null ? [] : dailyPlan(dailyChoices(activities, dailyOff), day)),
+    [activities, dailyOff, day],
+  );
   const [done, setDone] = useState<ReadonlySet<string> | null>(null);
 
   useEffect(() => {
     if (day === null) return;
     const today = startOfDay(new Date());
     Promise.all(
-      dailyPlan(activities, day).map(async ({ id }) => ((await listSessions(id)).at(-1)?.startedAt ?? 0) >= today && id),
+      plan.map(async ({ id }) => ((await listSessions(id)).at(-1)?.startedAt ?? 0) >= today && id),
     ).then(
       (ids) => setDone(new Set(ids.filter((id) => id !== false))),
       () => setDone(new Set()),
     );
-  }, [activities, day]);
+  }, [plan, day]);
 
-  const plan = day === null ? [] : dailyPlan(activities, day);
   const next = done && plan.find((a) => !done.has(a.id));
   return (
     <section

@@ -7,11 +7,12 @@ import { shell as copy } from "@/copy/en";
 import { unlockAudio } from "@/lib/audio";
 import type { DailyItem } from "@/lib/daily";
 import { addSession, replaceSession, type SessionRecord } from "@/lib/sessions";
-import { updateSettings, useSettings } from "@/lib/settings";
+import { updateConfig, useSettings } from "@/lib/settings";
 import {
   AdjustPanel,
   IntroText,
   SavingNote,
+  StartNote,
   TrainsButton,
   pageStyles,
   useRunningAttribute,
@@ -42,8 +43,7 @@ export function ToolShell({
   const [screen, setScreen] = useState<Screen>({ at: "intro" });
   const { module: tool, failed, previous, remember } = useLoadedActivity<AnyToolModule>(meta.id);
   const config = tool?.parseConfig(settings.configs[meta.id]);
-  const change = (next: unknown) =>
-    updateSettings({ configs: { ...settings.configs, [meta.id]: next } });
+  const change = (next: unknown) => updateConfig(meta.id, next);
 
   const today = useToday(meta.id, all);
   useRunningAttribute(screen.at === "run");
@@ -54,11 +54,11 @@ export function ToolShell({
     setScreen({ at: "run", config, startedAt: Date.now() });
   };
 
-  const settle = (record: SessionRecord, saved: Promise<void>) => {
+  const settle = (record: SessionRecord, saved: Promise<boolean>) => {
     const done = (saving: Saving) =>
       setScreen((s) => (s.at === "results" && s.record === record ? { ...s, saving } : s));
     saved.then(
-      () => done("saved"),
+      (stored) => done(stored ? "saved" : "off"),
       () => done("failed"),
     );
   };
@@ -117,9 +117,7 @@ export function ToolShell({
           <Button variant="primary" className="mt-10 min-w-40" disabled={!previous} onClick={begin}>
             {copy.start}
           </Button>
-          <p className="mt-4 min-h-6 text-small text-soft" role="status">
-            {failed ? copy.loadFailed : null}
-          </p>
+          <StartNote failed={failed} note={null} />
           <div className="mt-6 border-t border-line pt-4">
             <TrainsButton>{trains}</TrainsButton>
             {tool?.Adjust && (

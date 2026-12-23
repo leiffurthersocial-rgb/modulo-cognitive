@@ -1,3 +1,4 @@
+import { getSettings } from "./settings";
 import { RETURNING_KEY } from "./settings-script";
 
 export type InputSource = "keyboard" | "touch" | "mouse" | "pen" | "mixed";
@@ -91,9 +92,14 @@ function setReturning(yes: boolean) {
 /** False on a first visit, which can then skip reading the database. */
 export const isReturning = () => "returning" in document.documentElement.dataset;
 
-export async function addSession(record: SessionRecord): Promise<void> {
+const untracked = () => getSettings().tracking === "off";
+
+/** False if nothing was stored because "Don't track" is on. */
+export async function addSession(record: SessionRecord): Promise<boolean> {
+  if (untracked()) return false;
   await run("readwrite", (store) => store.add(record));
   setReturning(true);
+  return true;
 }
 
 /** Adds sessions from a file. Those already here, by id, are left alone. */
@@ -110,9 +116,11 @@ export function allSessions(): Promise<SessionRecord[]> {
   return run<SessionRecord[]>("readonly", (store) => store.getAll());
 }
 
-/** Replaces a session saved earlier, matched by id. */
-export async function replaceSession(record: SessionRecord): Promise<void> {
+/** Replaces a session saved earlier, matched by id. False if "Don't track" is on. */
+export async function replaceSession(record: SessionRecord): Promise<boolean> {
+  if (untracked()) return false;
   await run("readwrite", (store) => store.put(record));
+  return true;
 }
 
 /** Oldest first. */
