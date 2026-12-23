@@ -1,6 +1,5 @@
 /**
- * All interface text. To add German, copy this file to de.ts, type it as
- * `typeof import("./en")`, and translate.
+ * All interface text.
  *
  * A client component that imports this file ships all of it. That is fine on
  * activity pages, but on the home page client components take text as props.
@@ -22,6 +21,7 @@ export const site = {
 
 export const categories = {
   memory: "Working memory",
+  learning: "Learning and recall",
   speed: "Speed",
   attention: "Attention and control",
   reasoning: "Flexibility and reasoning",
@@ -98,12 +98,14 @@ export const progress = {
       mode: { position: "Position", letter: "Letter", dual: "Dual" },
       backward: { true: "Backward", false: "Forward" },
       options: { 2: "Two options", 4: "Four options" },
+      clutter: { true: "With other squares", false: "Without other squares" },
       input: { keyboard: "Keyboard", touch: "Touch", mouse: "Mouse", pen: "Pen", mixed: "Mixed input" },
     };
     if (field === "size") return `${String(value)} by ${String(value)}`;
     if (field === "operations" && Array.isArray(value)) {
       return value.map((o) => arithmetic.names[o as keyof typeof arithmetic.names]).join(" and ");
     }
+    if (field === "pairs") return `${String(value)} pairs`;
     return known[field]?.[String(value)] ?? String(value);
   },
 };
@@ -146,6 +148,8 @@ export const shell = {
   allActivities: "All activities",
   saved: "Saved on this device.",
   saving: "Saving",
+  untracked: "Don’t track is on, so this wasn’t saved.",
+  willNotSave: "Don’t track is on, so nothing will be saved.",
   notSaved: "This result couldn’t be saved. Your browser may be blocking storage, as some private windows do.",
   countdownLabel: "Starting in",
   practiceLabel: "Practice",
@@ -758,6 +762,176 @@ export const schulte = {
   trendTitle: (n: number, input: string) => `Your ${n} by ${n} grids with ${input}`,
 };
 
+export const quickGlance = {
+  meta: {
+    name: "Quick glance",
+    description: "Take in two things at once, shown for a moment.",
+    instructions: [
+      "Look at the dot in the middle. A shape appears there and, at the same moment, a small square appears somewhere around it.",
+      "Both vanish within half a second. First say what was in the middle: press {square} or {diamond}, or tap the shape.",
+      "Then say where the small square was, with keys 1 to 8 or by tapping.",
+      "The picture gets shorter when you have both right, and longer when you don’t.",
+    ],
+    trains: {
+      skill: "Taking in the centre and the edge of your view in a single look.",
+      dailyLife: "Watching the car ahead and still noticing the cyclist at the side.",
+      evidence:
+        "Similar training, called useful field of view, is among the better studied. A 2018 review of 17 randomised trials reported faster processing and some gains in everyday tasks, but none on other mental tests. Only half the trials were run by people with no financial interest in it. Our version is simpler and hasn’t been studied.",
+      howToUse: "One run of 24 takes about two minutes. Sit at the same distance each time.",
+    },
+  },
+  measure: "Time needed",
+  actions: { square: "Square", diamond: "Diamond" },
+  progress: (done: number, total: number) => `${done} of ${total}`,
+  look: "Look at the dot",
+  askCentre: "What was in the middle?",
+  askPlace: "Where was the small square?",
+  place: (n: number) => `Place ${n}`,
+  field: "A shape in the middle and a small square around it",
+  right: "Both right",
+  wrong: (centre: "square" | "diamond", place: number) => `It was a ${centre}, and the small square was at ${place}`,
+  clutter: "Around the edge",
+  clutterOff: "One square",
+  clutterOn: "Hollow squares too",
+  figure: "Time you needed to see both",
+  centre: "Middle right",
+  around: "Place right",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  usual: "Earlier median",
+  ms: (n: number) => `${Math.round(n)} ms`,
+  screenNote:
+    "This is how long the picture was really on screen, counted in whole frames. Most screens can’t go below 17 ms, and an iPad in Low Power Mode can’t go below 33 ms.",
+  trendTitle: (clutter: boolean) => (clutter ? "Your runs with hollow squares" : "Your runs with one square"),
+};
+
+export const wordPairs = {
+  meta: {
+    name: "Word pairs",
+    description: "Learn pairs of words, then recall them.",
+    instructions: ["Learn pairs of words, then type the second word when you see the first."],
+    trains: {
+      skill: "Linking two things in memory, and fetching one when you meet the other.",
+      dailyLife: "Putting a name to a face you met last week.",
+      evidence:
+        "Recalling something makes it last longer than reading it again. A 2014 analysis found this, more so when people had to produce the answer than recognise it. Spreading practice over days helps too. This is a way of learning that works on whatever you use it for. It doesn’t show that memory itself grows stronger.",
+      howToUse: "One list a day, about three minutes. The next day starts with the pairs from the day before.",
+    },
+  },
+  measure: "Recalled first time",
+  instructions: (pairs: number, review: number) => [
+    ...(review > 0 ? [`First, recall the ${review} pairs from last time.`] : []),
+    `${review > 0 ? "Then you see" : "You see"} ${pairs} new pairs, five seconds each. Picture the two things together.`,
+    "Then the first word of each pair comes back and you type the second. A small spelling slip is fine.",
+    "Pairs you miss come back until you have them, three times at most.",
+  ],
+  parts: { review: "From last time", study: "Learn this pair", recall: "What went with it?" },
+  left: (n: number) => (n === 1 ? "1 left" : `${n} left`),
+  studied: (n: number, total: number) => `${n} of ${total}`,
+  answer: "The second word",
+  check: "Check",
+  dontKnow: "I don’t know",
+  next: "Next",
+  right: "Right",
+  wrong: "It was",
+  count: "Pairs",
+  pausedNote: "You carry on with the pair you were on.",
+  first: "Recalled at the first try",
+  of: (n: number) => ` of ${n}`,
+  learned: "Recalled by the end",
+  review: "Still known from last time",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  usual: "Earlier median",
+  list: "Today’s pairs. If you come back another day, you will be asked for them first.",
+  trendTitle: (n: number) => `Recalled first time in your runs of ${n} pairs`,
+};
+
+export const visualSearch = {
+  meta: {
+    name: "Visual search",
+    description: "Find the one filled circle, if it is there.",
+    instructions: [
+      "Shapes appear: filled squares and hollow circles. Half the time there is also one filled circle.",
+      "Press {there} if you see it and {absent} if it isn’t there. Or tap the answer.",
+      "Be sure before you say it isn’t there.",
+    ],
+    trains: {
+      skill: "Searching for something that shares its looks with everything around it.",
+      dailyLife: "Finding your own black suitcase on the baggage belt.",
+      evidence:
+        "Search for one particular target gets much faster within a few hundred tries. In a 2018 study the gain depended on the shapes and colours people had practised, and swapping target and distractors made them worse. Expect to get better at finding this circle, not at finding your keys.",
+      howToUse: "One run of 48 takes about two minutes.",
+    },
+  },
+  measure: "Median time",
+  actions: { there: "There", absent: "Not there" },
+  answers: { there: "there", absent: "not there" },
+  stage: "Filled squares and hollow circles, perhaps with one filled circle",
+  medianOf: "Median of correct answers",
+  accuracy: "Correct",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  perItem: "Extra time per shape",
+  early: "Too early",
+  misses: "No answer",
+  usual: "Earlier median",
+  ms: (n: number) => `${Math.round(n)} ms`,
+  seconds: (ms: number) => `${(ms / 1000).toFixed(1)} s`,
+  value: (ms: number) => (ms / 1000).toFixed(2),
+  none: "None of the answers was correct, so there is no time to report.",
+  chartTitle: "Median time to find the circle, by the number of shapes. The steeper the line, the more you search one by one.",
+  chartItem: (size: number, time: string | null) => `${size} shapes: ${time ?? "too few correct answers"}`,
+  trendTitle: (input: string) => `Median time in your runs with ${input}`,
+};
+
+export const numberSeries = {
+  meta: {
+    name: "Number series",
+    description: "Work out the rule and give the next number.",
+    instructions: [
+      "Six numbers follow a rule. Type the one that comes next and press Enter.",
+      "Two right answers in a row bring a harder kind of rule. A wrong one brings an easier kind.",
+      "If you are stuck, press {skip} or tap I don’t know. You then see the rule.",
+      "There is no time limit.",
+    ],
+    trains: {
+      skill: "Finding a pattern, and testing your idea against every number.",
+      dailyLife: "Noticing that a bill rises by more each year, and seeing why.",
+      evidence:
+        "In a trial with about 2,800 older adults, one group learned strategies for problems with a serial pattern. Ten years later they were still a little better at such problems than people without training. That was taught in groups over ten sessions, so don’t expect the same from a few minutes here.",
+      howToUse: "One run of 12, three to four minutes. Read the rule when you miss one.",
+    },
+  },
+  measure: "Level",
+  actions: { skip: "I don’t know" },
+  progress: (done: number, total: number) => `${done} of ${total}`,
+  spoken: (terms: readonly number[]) => `${terms.join(", ")}, then what?`,
+  answer: "Your answer",
+  submit: "Enter",
+  erase: "Delete",
+  next: "Next",
+  wrong: (answer: number) => `It was ${answer}.`,
+  rules: {
+    add: (by: number) => `Add ${by} each time.`,
+    subtract: (by: number) => `Take away ${by} each time.`,
+    times: (by: number) => `Multiply by ${by} each time.`,
+    growing: (by: number) => `Each step is ${by} larger than the one before.`,
+    alternate: (up: number, down: number) => `Add ${up}, then take away ${down}, by turns.`,
+    timesPlus: (by: number, plus: number) => `Multiply by ${by}, then add ${plus}.`,
+    woven: (first: number, second: number) =>
+      `Two series take turns. One goes up by ${first}, the other down by ${second}.`,
+    sum: "Each number is the sum of the two before it.",
+    doubling: "The steps double each time.",
+    timesMinus: (by: number, minus: number) => `Multiply by ${by}, then take away ${minus}, by turns.`,
+  },
+  pausedNote: "You carry on with the same series.",
+  levelLabel: "Level, 1 to 10",
+  correct: "Correct",
+  outOf: (n: number, total: number) => `${n} of ${total}`,
+  median: "Median time",
+  seconds: (ms: number) => `${(ms / 1000).toFixed(1)} s`,
+  usual: "Earlier median",
+  trendTitle: "Level in each of your runs",
+};
+
 export const objectTracking = {
   meta: {
     name: "Object tracking",
@@ -828,7 +1002,7 @@ export const breathing = {
 
 export const settingsCopy = {
   title: "Settings",
-  description: "Theme, motion, keys and the data stored on this device.",
+  description: "Theme, motion, keys, the daily session and what is stored on this device.",
   theme: "Theme",
   themes: { system: "Match device", light: "Light", dark: "Dark" },
   motion: "Motion",
@@ -847,6 +1021,13 @@ export const settingsCopy = {
   changeKey: (activity: string, action: string, key: string) =>
     `${activity}, ${action}: ${key}. Change key`,
   resetKeys: "Use the original keys",
+  daily: "In the daily session",
+  dailyBody: "Each day’s session picks three or four of the activities you leave on here.",
+  untracked: "Don’t track",
+  untrackedOff: "Off",
+  untrackedOn: "On",
+  untrackedBody:
+    "While this is on, no results, notes or Adjust choices are saved, and they are gone when you close the page. Results you saved earlier stay until you delete them. Your choices on this settings page are still remembered.",
   data: "Your data",
   dataBody:
     "Results and settings are stored only in this browser. Clearing your browser data removes them too.",
@@ -865,6 +1046,7 @@ export const settingsCopy = {
   deleteYes: "Delete everything now",
   deleteNo: "Keep my data",
   deleted: "Everything was deleted.",
+  deletedUntracked: "Everything was deleted. Don’t track is still on.",
   deleteFailed: "Your results couldn’t be deleted. Close other tabs with this site open, then try again.",
 };
 
@@ -884,6 +1066,23 @@ export const science = {
         {
           text: "The same year, Melby-Lervåg, Redick and Hulme combined 87 publications on working-memory training. Scores on similar memory tests rose straight after training. Compared with groups who did some other training, there was no convincing gain in reasoning, reading or arithmetic.",
           source: "melby2016",
+        },
+      ],
+    },
+    {
+      title: "Where the evidence is stronger",
+      paragraphs: [
+        {
+          text: "The ACTIVE trial followed about 2,800 older adults in the United States. After ten sessions of training in memory, in reasoning or in visual speed, the reasoning and speed groups were still better at what they had practised ten years later. The memory group wasn’t.",
+          source: "rebok2014",
+        },
+        {
+          text: "In 2026, a follow-up over 20 years reported fewer dementia diagnoses in one part of that trial: people who had speed training and also came back for booster sessions. Speed training as a whole made no clear difference. A reanalysis the same year found that no single result held once it was corrected for the number of comparisons made. We treat this as an open question. Nothing here is a way to prevent dementia.",
+          source: "coe2026",
+        },
+        {
+          text: "One finding is about learning, not about the mind in general. Recalling something helps you keep it better than reading it again, and spreading practice over several days helps you keep it longer. This works for whatever you want to learn. Word pairs is built on it.",
+          source: "rowland2014",
         },
       ],
     },

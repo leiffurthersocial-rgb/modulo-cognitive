@@ -109,6 +109,63 @@ export const sources = {
     journal: "JAMA Internal Medicine",
     doi: "10.1001/jamainternmed.2013.13018",
   },
+  edwards2018: {
+    authors: "Edwards, Fausto, Tetlow, Corona and Valdés",
+    year: 2018,
+    title: "Systematic review and meta-analyses of useful field of view cognitive training",
+    journal: "Neuroscience and Biobehavioral Reviews",
+    doi: "10.1016/j.neubiorev.2017.11.004",
+  },
+  rebok2014: {
+    authors: "Rebok and colleagues",
+    year: 2014,
+    title:
+      "Ten-year effects of the advanced cognitive training for independent and vital elderly cognitive training trial on cognition and everyday functioning in older adults",
+    journal: "Journal of the American Geriatrics Society",
+    doi: "10.1111/jgs.12607",
+  },
+  coe2026: {
+    authors: "Coe and colleagues",
+    year: 2026,
+    title: "Impact of cognitive training on claims-based diagnosed dementia over 20 years: evidence from the ACTIVE study",
+    journal: "Alzheimer’s & Dementia: Translational Research & Clinical Interventions",
+    doi: "10.1002/trc2.70197",
+  },
+  dickens2026: {
+    authors: "Dickens",
+    year: 2026,
+    title: "Reanalyzing the impact of cognitive training over 20 years in the ACTIVE study: Losing the forest in the trees",
+    journal: "Alzheimer’s & Dementia: Translational Research & Clinical Interventions",
+    doi: "10.1002/trc2.70280",
+  },
+  rowland2014: {
+    authors: "Rowland",
+    year: 2014,
+    title: "The effect of testing versus restudy on retention: a meta-analytic review of the testing effect",
+    journal: "Psychological Bulletin",
+    doi: "10.1037/a0037559",
+  },
+  karpicke2008: {
+    authors: "Karpicke and Roediger",
+    year: 2008,
+    title: "The critical importance of retrieval for learning",
+    journal: "Science",
+    doi: "10.1126/science.1152408",
+  },
+  cepeda2006: {
+    authors: "Cepeda, Pashler, Vul, Wixted and Rohrer",
+    year: 2006,
+    title: "Distributed practice in verbal recall tasks: A review and quantitative synthesis",
+    journal: "Psychological Bulletin",
+    doi: "10.1037/0033-2909.132.3.354",
+  },
+  reavis2018: {
+    authors: "Reavis, Frank and Tse",
+    year: 2018,
+    title: "Learning efficient visual search for stimuli containing diagnostic spatial configurations and color-shape conjunctions",
+    journal: "Attention, Perception, & Psychophysics",
+    doi: "10.3758/s13414-018-1516-9",
+  },
 } as const;
 
 export type SourceId = keyof typeof sources;

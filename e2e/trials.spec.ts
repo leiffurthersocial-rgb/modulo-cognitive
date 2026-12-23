@@ -34,6 +34,7 @@ const cases = [
   { id: "flanker", keys: { left: "ArrowLeft", right: "ArrowRight" }, practice: 30, run: 75, sees: "24 of 24" },
   { id: "task-switching", keys: { left: "KeyF", right: "KeyJ" }, practice: 30, run: 90, sees: "24 of 24" },
   { id: "mental-rotation", keys: { same: "KeyF", mirrored: "KeyJ" }, practice: 30, run: 75, sees: "40 of 40" },
+  { id: "visual-search", keys: { there: "KeyF", absent: "KeyJ" }, practice: 30, run: 90, sees: "48 of 48" },
 ];
 
 for (const { id, keys, practice, run, sees } of cases) {

@@ -176,3 +176,36 @@ Before the fix above, on the first release:
 With the fix, on a local build, Keep Writing has an LCP of 0.8 s and no layout shift.
 
 Interaction delay with the processor slowed 4 times, on a local build: 88 ms at worst, for a change of theme. On the live site, one tap made while the page was still loading took 160 ms. Vercel's bot protection stops repeated automated visits, so this wasn't measured further there.
+
+## Expansion, after milestone 6
+
+- **English only**, as the owner decided. The interface text stays in one typed file.
+- **Don't track** is enforced where data is stored (`sessions.ts`, `settings.ts`), not in each activity, so a new activity can't forget it. While it is on, results, notes and Adjust choices are held in memory until the page closes. They aren't written later either, when tracking is turned back on.
+  - The switch itself and the other choices on the settings page are still stored. Otherwise the mode would end with the page.
+  - Earlier results are left alone and still set the starting difficulty. An import is still saved, since it is a deliberate request to store a file.
+  - Importing settings or deleting everything never turns tracking back on.
+  - The line under Start says that nothing will be saved, so nobody finds out only after a run.
+- **Daily session choice**: any activity can be left out, but not all of them. With few left the session repeats categories, and then gets shorter.
+- **Quick glance** records how long the picture was really shown, from frame to frame, and reports the median of the second half of the run. The browser's painting lag isn't included. A pattern covers every place afterwards, so an after-image doesn't help. It is a simplified form of the useful field of view test, and the panel says that this version hasn't been studied.
+- **Word pairs** forgives one spelling slip. A test proves that no two words in the list are one slip apart. Pairs come back at least six hours later, so that the review tests memory and not the last few minutes. This needs the words to be saved with the result.
+- **Visual search** differs by fill and outline, never by colour. The time per shape is left out if it comes out negative, which can happen by chance.
+- **Number series** checks every series against seven simple kinds of rule and rejects it if any of them fits but gives a different next number. There is no time limit.
+
+### Sources read for the expansion
+
+Coe and colleagues was read in full. The others are abstracts on PubMed.
+
+| Paper | Used for |
+|---|---|
+| Edwards and colleagues 2018, 10.1016/j.neubiorev.2017.11.004 | Quick glance |
+| Rebok and colleagues 2014, 10.1111/jgs.12607 | Number series, science page |
+| Coe and colleagues 2026, 10.1002/trc2.70197 | Science page |
+| Dickens 2026, 10.1002/trc2.70280 | Science page |
+| Rowland 2014, 10.1037/a0037559 | Word pairs, science page |
+| Karpicke and Roediger 2008, 10.1126/science.1152408 | Word pairs |
+| Cepeda and colleagues 2006, 10.1037/0033-2909.132.3.354 | Word pairs, science page |
+| Reavis, Frank and Tse 2018, 10.3758/s13414-018-1516-9 | Visual search |
+
+All eight DOIs redirect to a publisher through doi.org, and their titles match Crossref.
+
+**Disputed:** the 2026 report of fewer dementia diagnoses concerned one subgroup of the ACTIVE trial, and a reanalysis the same year found that it didn't survive correction for multiple comparisons. The science page gives both and makes no claim.
